@@ -1,160 +1,1813 @@
-<!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
+
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Entrega de credenciales</title>
+<title>Wave Play · Panel de trabajo diario</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style></style>
 <style>
-  *{box-sizing:border-box}
-  [hidden]{display:none!important}
-  body{margin:0;background:#EEF2F6;font-family:Manrope,system-ui,sans-serif;color:#0E1B2C}
-  .wrap{max-width:1180px;margin:0 auto;padding:32px 16px;display:flex;flex-direction:column;gap:24px}
-  header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
-  h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-.02em}
-  header p{margin:0;font-size:14px;color:#4A5868}
-  .cols{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
-  .card{flex:1 1 420px;min-width:0;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:20px}
-  .in{background:#fff;box-shadow:0 1px 2px rgba(14,27,44,.06)}
-  .out{background:#0E1B2C;color:#E8EEF5;gap:16px}
-  .lbl{font-size:13px;font-weight:600;color:#4A5868;text-transform:uppercase;letter-spacing:.06em}
-  .out .lbl{color:#9FB0C3}
-  .field{display:flex;flex-direction:column;gap:8px}
-  #raw{width:100%;height:240px;resize:vertical;border-radius:12px;padding:14px;border:1px solid #C9D3DE;color:#0E1B2C;background:#F8FAFC;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:14px;line-height:1.5}
-  textarea:focus,input:focus,button:focus-visible,summary:focus-visible{outline:2px solid #0B6FD6;outline-offset:1px}
-  .pick{border-radius:12px;border:1px solid #D5DDE6;background:#F3F6F9;color:#0E1B2C;font-family:Manrope,system-ui,sans-serif;font-weight:800;cursor:pointer}
-  .pick.on{background:#0B5CAD;border-color:#0B5CAD;color:#fff}
-  .modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .modes .pick{height:48px;font-size:15px}
-  .renov{display:none;flex-direction:column;gap:6px;padding:14px;border-radius:12px;background:#FFF6EA;border:1px solid #F1D3A8}
-  .renov.show{display:flex}
-  .renov label{font-size:13px;font-weight:600;color:#6B4A12}
-  .chk{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:#6B4A12;cursor:pointer}
-  .chk input{width:20px;height:20px;accent-color:#0B5CAD;cursor:pointer;flex:none}
-  .renov .sub{font-size:12px;color:#6B4A12;margin:0}
-  .renov input[type=text]{height:44px;width:100%;border-radius:10px;border:1px solid #E2C597;padding:0 12px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:14px;color:#0E1B2C;background:#fff}
-  .gift{padding:14px;border-radius:12px;background:#F3EEFF;border:1px solid #D6C8F5}
-  .gift .lbl{color:#4B2E83}
-  .gplats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-  .gplats .pick{min-height:46px;font-size:14px;padding:4px 6px}
-  .gplats .pick.on{background:#5B3AA8;border-color:#5B3AA8}
-  .smodes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-  .smodes .pick{min-height:56px;font-size:15px;padding:6px 8px;line-height:1.2}
-  .smodes .pick.off.on{background:#B4232A;border-color:#B4232A}
-  .profiles{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
-  .profiles .pick{height:52px;font-size:20px}
-  details.per{border:1px solid #D5DDE6;border-radius:12px;background:#F8FAFC}
-  .renov details.per{border-color:#E2C597;background:#FFFBF4}
-  details.per summary{cursor:pointer;padding:10px 12px;font-size:14px;font-weight:700;list-style-position:inside}
-  .perlist{display:flex;flex-direction:column;padding:0 12px 6px}
-  .acc{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #E3E8EE}
-  .acc .nm{flex:1 1 170px;min-width:0;font-size:13px;overflow-wrap:anywhere}
-  .acc .nm small{color:#4A5868;font-weight:600}
-  .mini{display:grid;grid-template-columns:repeat(7,40px);gap:4px}
-  .mini .pick{height:40px;font-size:15px;border-radius:8px}
-  .hint{font-size:13px;color:#4A5868;margin:0}
-  .info{display:flex;flex-direction:column;gap:6px;font-size:14px}
-  .info div{display:flex;gap:8px}
-  .info span{color:#4A5868;min-width:96px}
-  .ghost{align-self:flex-start;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid #C9D3DE;background:#fff;color:#0E1B2C;font:600 14px Manrope,system-ui,sans-serif;cursor:pointer}
-  .head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-  #status{font-size:13px;font-weight:600}
-  #copyAll{position:sticky;top:12px;z-index:5;min-height:68px;border-radius:14px;border:none;background:#0B5CAD;color:#fff;font:800 20px Manrope,system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}
-  #copyAll.ok,.msg button.ok{background:#16804F}
-  #list{display:flex;flex-direction:column;gap:14px}
-  .msg{border:1px solid #24364D;background:#13253B;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
-  .msg.script{border-style:dashed;border-color:#3D5A80}
-  .msg .top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:#9FB0C3}
-  .msg .top b{color:#E8EEF5}
-  .msg .warn{color:#F2B36B;font-weight:600}
-  .msg textarea{width:100%;margin:0;padding:6px;border:1px dashed transparent;border-radius:8px;background:transparent;resize:none;overflow:hidden;white-space:pre-wrap;word-break:break-word;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:14px;line-height:1.55;color:#E8EEF5}
-  .msg textarea:hover{border-color:#2F4766}
-  .msg textarea:focus{border-color:#4B7BB5;outline:none;background:#0F1F33}
-  .msg button{min-height:44px;border-radius:10px;border:none;background:#0B5CAD;color:#fff;font:800 14px Manrope,system-ui,sans-serif;cursor:pointer}
-  .empty{color:#9FB0C3;font-size:14px;margin:0;padding:24px 0;text-align:center}
+/* =====================================================================
+   TEMA GLOBAL WAVE PLAY (compartido por todo el panel)
+   ===================================================================== */
+:root{
+  --bg:#08090f; --bg-radial-1:rgba(232,25,123,0.14); --bg-radial-2:rgba(29,219,139,0.08);
+  --panel:#11121b; --panel2:#171825; --panel3:#1d1f2f; --border:#262838; --border-soft:rgba(255,255,255,0.06);
+  --brand:#e8197b; --brand-2:#ff5fae; --brand-grad:linear-gradient(120deg,#ff4fa3 0%,#e8197b 60%,#b8115f 100%);
+  --text:#f2f3fb; --muted:#8b8fa3; --faint:#565a70;
+  --danger:#ff4d6d; --danger-bg:rgba(255,77,109,0.10); --ok:#1ddb8b; --ok-bg:rgba(29,219,139,0.10);
+  --warn:#ffb648; --warn-bg:rgba(255,182,72,0.10); --violet:#9b7bff; --violet-bg:rgba(155,123,255,0.10);
+  --teal:#2bd9c9; --teal-bg:rgba(43,217,201,0.10); --yellow:#ffd60a; --yellow-bg:rgba(255,214,10,0.14); --yellow-border:rgba(255,214,10,0.4);
+  --radius:16px; --radius-sm:10px;
+  --font-display:'Space Grotesk',system-ui,sans-serif; --font-body:'Inter',system-ui,sans-serif; --font-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+::selection{background:var(--brand);color:#08090f}
+html,body{height:100%}
+body{margin:0;color:var(--text);font-family:var(--font-body);line-height:1.5;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(900px 480px at 12% -10%,var(--bg-radial-1),transparent 60%),radial-gradient(700px 420px at 100% 0%,var(--bg-radial-2),transparent 55%),var(--bg);}
+a{color:var(--brand-2)} a:hover{color:#fff}
+button{font-family:inherit}
+::-webkit-scrollbar{height:8px;width:8px} ::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:8px} ::-webkit-scrollbar-thumb:hover{background:var(--brand)}
+@keyframes pulseBar{0%,100%{opacity:.45;transform:scaleY(.7)}50%{opacity:1;transform:scaleY(1)}}
+@keyframes chDot{0%,80%,100%{opacity:.25}40%{opacity:1}}
+
+/* Toast único */
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,10px);background:var(--panel3);border:1px solid var(--ok);color:var(--text);
+  padding:12px 18px;border-radius:10px;font-size:13px;opacity:0;transition:.25s;pointer-events:none;z-index:9999;
+  box-shadow:0 10px 30px -8px rgba(0,0,0,0.6);font-weight:500}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Etiquetas de tipo de pago (compartidas: Renovador y buscador lateral) */
+.payment-type-badge{display:inline-block;margin-top:6px;font-size:9.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:6px;border:1px solid;font-family:var(--font-mono);white-space:nowrap}
+.ptype-yape{background:rgba(155,123,255,0.16);border-color:rgba(155,123,255,0.55);color:#c9b8ff}
+.ptype-plin{background:rgba(56,189,248,0.16);border-color:rgba(56,189,248,0.55);color:#7dd3fc}
+.ptype-binance{background:rgba(255,214,10,0.16);border-color:rgba(255,214,10,0.55);color:#ffe066}
+.ptype-cripto{background:#000;border-color:rgba(255,255,255,0.35);color:#f2f3fb}
+.ptype-web{background:rgba(255,95,174,0.16);border-color:rgba(255,95,174,0.55);color:#ff9ecb}
+.ptype-otro{background:rgba(139,143,163,0.14);border-color:rgba(139,143,163,0.4);color:#c7c9d6}
+
+/* =====================================================================
+   ESTRUCTURA DEL PANEL (3 columnas)
+   ===================================================================== */
+.wp{display:grid;grid-template-columns:236px minmax(0,1fr);height:100vh}
+.wp-side{min-height:0;overflow-y:auto;border-right:1px solid var(--border);background:rgba(10,11,18,.85);padding:18px 14px;display:flex;flex-direction:column;gap:22px}
+.sb-sec{display:flex;flex-direction:column;gap:10px;min-width:0}
+.sb-title{font:600 11px var(--font-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.sb-tv-list{display:flex;flex-direction:column;gap:8px}
+.sb-tv{display:flex;gap:6px}
+.sb-tv a{flex:1;min-height:48px;display:flex;align-items:center;padding:0 14px;border-radius:10px;text-decoration:none;font:700 15px var(--font-display);letter-spacing:.02em;transition:filter .15s,transform .15s}
+.sb-tv a:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.sb-tv button{width:44px;flex:none;border-radius:10px;border:1px solid var(--border);background:var(--panel3);color:var(--text);cursor:pointer;font-size:15px}
+.sb-tv button:hover{border-color:var(--brand-2)}
+.sb-tv button.ok{background:var(--ok);color:#04150d;border-color:var(--ok);font-size:10px;font-weight:700}
+.sb-search{position:relative}
+.sb-search input{width:100%;height:44px;border-radius:10px;border:1px solid var(--border);background:var(--panel3);color:var(--text);padding:0 12px;font:14px var(--font-body)}
+.sb-search input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(232,25,123,.15)}
+.sb-sugg{display:flex;flex-direction:column;gap:2px;margin-top:6px}
+.sb-sugg button{text-align:left;background:transparent;border:none;color:var(--text);padding:7px 10px;border-radius:8px;cursor:pointer;font-size:13px;display:flex;justify-content:space-between;gap:8px}
+.sb-sugg button:hover,.sb-sugg button.on{background:var(--panel3)}
+.sb-sugg small{color:var(--faint);font-family:var(--font-mono);font-size:10px}
+.sb-res{border:1px solid color-mix(in srgb,var(--brand) 40%,var(--border));border-radius:12px;padding:12px;background:linear-gradient(180deg,color-mix(in srgb,var(--brand) 8%,var(--panel3)),var(--panel2));display:flex;flex-direction:column;gap:8px}
+.sb-res-top{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.sb-res-top b{font:700 15px var(--font-display)}
+.sb-res-top .payment-type-badge{margin-top:0}
+.sb-res code{font:12.5px var(--font-mono);color:var(--teal);word-break:break-all}
+.sb-empty{font:12px var(--font-mono);color:var(--faint)}
+.wp-btn{min-height:44px;border-radius:10px;border:none;background:var(--brand-grad);color:#07080f;font:700 14px var(--font-body);cursor:pointer;padding:0 14px}
+.wp-btn:hover{filter:brightness(1.1)}
+.wp-btn.ok{background:var(--ok);color:#04150d}
+.wp-btn[disabled]{opacity:.4;cursor:not-allowed}
+
+.wp-main{min-height:0;display:flex;flex-direction:column;min-width:0}
+.wp-top{display:flex;align-items:center;gap:18px;padding:12px 22px;border-bottom:1px solid var(--border);background:rgba(8,9,15,.9);backdrop-filter:blur(8px);flex-wrap:wrap}
+.wp-brand{display:flex;align-items:center;gap:10px;font:700 17px var(--font-display);white-space:nowrap}
+.wp-brand .accent{background:var(--brand-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wp-mark{display:flex;align-items:flex-end;gap:3px;height:22px}
+.wp-mark span{width:4px;border-radius:3px;background:var(--brand-grad);animation:pulseBar 1.6s ease-in-out infinite}
+.wp-mark span:nth-child(1){height:8px}.wp-mark span:nth-child(2){height:15px;animation-delay:.15s}.wp-mark span:nth-child(3){height:22px;animation-delay:.3s}.wp-mark span:nth-child(4){height:12px;animation-delay:.45s}
+.wp-tabs{display:flex;gap:4px;background:var(--panel);border:1px solid var(--border);border-radius:999px;padding:4px}
+.wp-tab{border:none;background:transparent;color:var(--muted);font:600 13.5px var(--font-body);padding:9px 18px;border-radius:999px;cursor:pointer}
+.wp-tab:hover{color:var(--text)}
+.wp-tab[aria-selected="true"]{background:var(--brand-grad);color:#060710;box-shadow:0 4px 18px -4px rgba(232,25,123,.55)}
+.wp-panes{flex:1;min-height:0;overflow-y:auto}
+
+/* =====================================================================
+   RESPONSIVE (< 1100px): barra lateral arriba
+   ===================================================================== */
+@media (max-width:1099px){
+  html,body{height:auto}
+  .wp{display:block;height:auto}
+  .wp-side{flex-direction:row;flex-wrap:wrap;border-right:none;border-bottom:1px solid var(--border);gap:16px;padding:12px 14px;overflow:visible}
+  .sb-sec{flex:1 1 300px}
+  .sb-tv-list{flex-direction:row;flex-wrap:wrap}
+  .sb-tv{flex:1 1 150px}
+  .wp-top{position:sticky;top:0;z-index:20}
+  .wp-panes{overflow:visible}
+}
+
+/* =====================================================================
+   ARCHIVO 1 · ENTREGA DE CREDENCIALES  (todo con prefijo #tab-cred)
+   Misma distribución interna; colores adaptados al tema oscuro.
+   ===================================================================== */
+#tab-cred .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 48px;display:flex;flex-direction:column;gap:24px}
+#tab-cred header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
+#tab-cred h1{margin:0;font:700 26px var(--font-display);letter-spacing:-.01em}
+#tab-cred header p{margin:0;font:12.5px var(--font-mono);color:var(--muted)}
+#tab-cred .cols{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+#tab-cred .card{flex:1 1 420px;min-width:0;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:20px}
+#tab-cred .in{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--border);box-shadow:0 20px 40px -24px rgba(0,0,0,.6)}
+#tab-cred .out{background:#0c0d15;border:1px solid color-mix(in srgb,var(--brand) 30%,var(--border));color:var(--text);gap:16px}
+#tab-cred .lbl{font:600 12px var(--font-mono);color:var(--brand-2);text-transform:uppercase;letter-spacing:.06em}
+#tab-cred .out .lbl{color:var(--muted)}
+#tab-cred .field{display:flex;flex-direction:column;gap:8px}
+#tab-cred #cr-raw{width:100%;height:240px;resize:vertical;border-radius:12px;padding:14px;border:1px solid var(--border);color:var(--text);background:var(--panel3);font-family:var(--font-mono);font-size:14px;line-height:1.5}
+#tab-cred #cr-raw::placeholder{color:var(--faint)}
+#tab-cred textarea:focus,#tab-cred input:focus,#tab-cred button:focus-visible,#tab-cred summary:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+#tab-cred .pick{border-radius:12px;border:1px solid var(--border);background:var(--panel3);color:var(--text);font-family:var(--font-body);font-weight:800;cursor:pointer}
+#tab-cred .pick:hover{border-color:var(--brand-2)}
+#tab-cred .pick.on{background:var(--brand);border-color:var(--brand);color:#fff}
+#tab-cred .modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#tab-cred .modes .pick{height:48px;font-size:15px}
+#tab-cred .renov{display:none;flex-direction:column;gap:6px;padding:14px;border-radius:12px;background:rgba(255,182,72,.08);border:1px solid rgba(255,182,72,.35)}
+#tab-cred .renov.show{display:flex}
+#tab-cred .renov label{font-size:13px;font-weight:600;color:#ffcf85}
+#tab-cred .chk{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:#ffcf85;cursor:pointer}
+#tab-cred .chk input{width:20px;height:20px;accent-color:var(--brand);cursor:pointer;flex:none}
+#tab-cred .renov .sub{font-size:12px;color:#e7c79a;margin:0}
+#tab-cred .renov input[type=text]{height:44px;width:100%;border-radius:10px;border:1px solid rgba(255,182,72,.4);padding:0 12px;font-family:var(--font-mono);font-size:14px;color:var(--text);background:var(--panel)}
+#tab-cred .gift{padding:14px;border-radius:12px;background:var(--violet-bg);border:1px solid rgba(155,123,255,.35)}
+#tab-cred .gift .lbl{color:#c9b8ff}
+#tab-cred .gplats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#tab-cred .gplats .pick{min-height:46px;font-size:14px;padding:4px 6px}
+#tab-cred .gplats .pick.on{background:var(--violet);border-color:var(--violet);color:#0d0820}
+#tab-cred .smodes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#tab-cred .smodes .pick{min-height:56px;font-size:15px;padding:6px 8px;line-height:1.2}
+#tab-cred .smodes .pick.off.on{background:var(--danger);border-color:var(--danger);color:#1a0509}
+#tab-cred .profiles{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+#tab-cred .profiles .pick{height:52px;font-size:20px}
+#tab-cred details.per{border:1px solid var(--border);border-radius:12px;background:var(--panel3)}
+#tab-cred .renov details.per{border-color:rgba(255,182,72,.35);background:rgba(255,182,72,.05)}
+#tab-cred details.per summary{cursor:pointer;padding:10px 12px;font-size:14px;font-weight:700;list-style-position:inside}
+#tab-cred .perlist{display:flex;flex-direction:column;padding:0 12px 6px}
+#tab-cred .acc{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--border-soft)}
+#tab-cred .acc .nm{flex:1 1 170px;min-width:0;font-size:13px;overflow-wrap:anywhere}
+#tab-cred .acc .nm small{color:var(--muted);font-weight:600}
+#tab-cred .mini{display:grid;grid-template-columns:repeat(7,40px);gap:4px}
+#tab-cred .mini .pick{height:40px;font-size:15px;border-radius:8px}
+#tab-cred .hint{font-size:13px;color:var(--muted);margin:0}
+#tab-cred .info{display:flex;flex-direction:column;gap:6px;font-size:14px}
+#tab-cred .info div{display:flex;gap:8px}
+#tab-cred .info span{color:var(--muted);min-width:96px}
+#tab-cred .ghost{align-self:flex-start;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--muted);font:600 14px var(--font-body);cursor:pointer}
+#tab-cred .ghost:hover{color:var(--text);border-color:var(--brand-2)}
+#tab-cred .head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#tab-cred #cr-status{font-size:13px;font-weight:600}
+#tab-cred #cr-copyAll{position:sticky;top:12px;z-index:5;min-height:68px;border-radius:14px;border:none;background:var(--brand-grad);color:#07080f;font:800 20px var(--font-display);cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.45),0 6px 20px -6px rgba(232,25,123,.6)}
+#tab-cred #cr-copyAll[disabled]{opacity:.45;cursor:not-allowed}
+#tab-cred #cr-copyAll.ok,#tab-cred .msg button.ok{background:var(--ok);color:#04150d}
+#tab-cred #cr-list{display:flex;flex-direction:column;gap:14px}
+#tab-cred .msg{border:1px solid var(--border);background:var(--panel2);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+#tab-cred .msg.script{border-style:dashed;border-color:rgba(43,217,201,.45)}
+#tab-cred .msg .top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+#tab-cred .msg .top b{color:var(--text)}
+#tab-cred .msg .warn{color:#F2B36B;font-weight:600}
+#tab-cred .msg textarea{width:100%;margin:0;padding:6px;border:1px dashed transparent;border-radius:8px;background:transparent;resize:none;overflow:hidden;white-space:pre-wrap;word-break:break-word;font-family:var(--font-mono);font-size:14px;line-height:1.55;color:var(--text)}
+#tab-cred .msg textarea:hover{border-color:var(--border)}
+#tab-cred .msg textarea:focus{border-color:var(--brand);outline:none;background:#0b0c14}
+#tab-cred .msg button{min-height:44px;border-radius:10px;border:none;background:var(--brand);color:#fff;font:800 14px var(--font-body);cursor:pointer}
+#tab-cred .empty{color:var(--muted);font-size:14px;margin:0;padding:24px 0;text-align:center}
+</style>
+
+<style>
+/* =====================================================================
+   ARCHIVO 2 · ORGANIZADOR DE RENOVACIONES  (todo con prefijo #tab-renov)
+   ===================================================================== */
+#tab-renov{padding:28px 20px 80px}
+#tab-renov .app-shell{max-width:1180px;margin:0 auto}
+#tab-renov .app-header{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+#tab-renov .signal-mark{display:flex;align-items:flex-end;gap:3px;height:30px;flex-shrink:0}
+#tab-renov .signal-mark span{width:5px;border-radius:3px;background:var(--brand-grad);animation:pulseBar 1.6s ease-in-out infinite}
+#tab-renov .signal-mark span:nth-child(1){height:10px;animation-delay:0s}
+#tab-renov .signal-mark span:nth-child(2){height:20px;animation-delay:.15s}
+#tab-renov .signal-mark span:nth-child(3){height:30px;animation-delay:.3s}
+#tab-renov .signal-mark span:nth-child(4){height:16px;animation-delay:.45s}
+#tab-renov .signal-mark span:nth-child(5){height:8px;animation-delay:.6s}
+@media (prefers-reduced-motion: reduce){#tab-renov .signal-mark span,.wp-mark span{animation:none;opacity:.9}}
+#tab-renov h1{font-family:var(--font-display);font-size:24px;font-weight:700;margin:0;letter-spacing:-0.01em}
+#tab-renov h1 .accent{background:var(--brand-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+#tab-renov .sub{color:var(--muted);font-size:13px;margin:6px 0 26px 46px;font-family:var(--font-mono);letter-spacing:0.01em}
+#tab-renov h2{font-family:var(--font-display);font-size:16px;font-weight:600;color:var(--text);margin:0 0 14px;display:flex;align-items:center;gap:10px}
+#tab-renov h2::before{content:'';width:8px;height:8px;border-radius:2px;background:var(--brand-grad);flex-shrink:0}
+#tab-renov .steps{display:flex;gap:0;margin-bottom:26px;background:var(--panel);border:1px solid var(--border);border-radius:999px;padding:5px}
+#tab-renov .step-pill{flex:1;text-align:center;padding:9px 10px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--faint);transition:.25s;font-family:var(--font-body);cursor:pointer}
+#tab-renov .step-pill:hover:not(.active){color:var(--text);background:rgba(255,255,255,0.04)}
+#tab-renov .step-pill.active{background:var(--brand-grad);color:#060710;box-shadow:0 4px 18px -4px rgba(232,25,123,0.55)}
+#tab-renov .step-pill.done{color:var(--brand-2)}
+#tab-renov .card{position:relative;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:20px;box-shadow:0 1px 0 var(--border-soft) inset,0 20px 40px -24px rgba(0,0,0,0.6)}
+#tab-renov .card::before{content:'';position:absolute;top:0;left:24px;right:24px;height:1px;background:linear-gradient(90deg,transparent,rgba(232,25,123,0.5),transparent)}
+#tab-renov textarea{width:100%;min-height:220px;background:var(--panel3);color:var(--text);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px;font-family:var(--font-mono);font-size:13px;resize:vertical;transition:border-color .2s}
+#tab-renov textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(232,25,123,0.15)}
+#tab-renov textarea::placeholder{color:var(--faint)}
+#tab-renov button{cursor:pointer;border:none;border-radius:9px;padding:11px 20px;font-size:13px;font-weight:600;font-family:var(--font-body);transition:.15s ease}
+#tab-renov .btn-primary{background:var(--brand-grad);color:#07080f;box-shadow:0 6px 20px -6px rgba(232,25,123,0.6)}
+#tab-renov .btn-primary:hover{transform:translateY(-1px);box-shadow:0 10px 26px -6px rgba(232,25,123,0.75)}
+#tab-renov .btn-primary:active{transform:translateY(0)}
+#tab-renov .btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border)}
+#tab-renov .btn-ghost:hover{color:var(--text);border-color:var(--brand-2)}
+#tab-renov .btn-whatsapp{background:linear-gradient(120deg,#34e07a,#1ddb8b 55%,#12a86a);color:#04150d;box-shadow:0 6px 20px -6px rgba(29,219,139,0.55)}
+#tab-renov .btn-whatsapp:hover{transform:translateY(-1px);box-shadow:0 10px 26px -6px rgba(29,219,139,0.75)}
+#tab-renov .btn-whatsapp:active{transform:translateY(0)}
+#tab-renov .btn-mini{padding:5px 11px;font-size:11px;background:var(--panel3);color:var(--brand-2);border:1px solid var(--border);border-radius:7px;font-family:var(--font-mono)}
+#tab-renov .btn-mini:hover{border-color:var(--brand-2);color:#fff;background:rgba(29,219,139,0.08)}
+#tab-renov .row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;align-items:center}
+#tab-renov table{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:10px}
+#tab-renov th{text-align:left;padding:10px 12px;color:var(--brand-2);border-bottom:1px solid var(--border);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;font-family:var(--font-mono);font-weight:600;background:rgba(255,255,255,0.015)}
+#tab-renov #previewTableWrap th.th-email,#tab-renov .platform-block th.th-email{color:var(--teal)}
+#tab-renov #previewTableWrap th.th-pass,#tab-renov .platform-block th.th-pass{color:var(--warn)}
+#tab-renov #previewTableWrap th.th-provider{color:var(--violet)}
+#tab-renov #paymentsWrap th.th-provider{color:var(--violet)}
+#tab-renov #paymentsWrap th.th-units{color:var(--teal)}
+#tab-renov #paymentsWrap th.th-cost{color:var(--warn)}
+#tab-renov td{padding:9px 12px;border-bottom:1px solid var(--border-soft);vertical-align:top;font-family:var(--font-mono);font-size:12px}
+#tab-renov tbody tr{transition:background .12s}
+#tab-renov tbody tr:hover{background:rgba(255,255,255,0.02)}
+#tab-renov tr.urgent td{background:var(--danger-bg);color:#ffb3c0}
+#tab-renov tr.urgent:hover td{background:rgba(255,77,109,0.16)}
+#tab-renov tr.account-paid td{opacity:0.38;text-decoration:line-through;border-color:rgba(38,40,56,0.5)}
+#tab-renov tr.account-paid td:first-child{opacity:1;text-decoration:none}
+#tab-renov td[contenteditable="true"]{outline:none;border-radius:5px}
+#tab-renov td[contenteditable="true"]:focus{background:#06070c;box-shadow:0 0 0 1px var(--brand)}
+#tab-renov .row-x{background:transparent;border:1px solid var(--border);color:var(--danger);width:24px;height:24px;border-radius:6px;padding:0;font-size:14px;line-height:1;display:flex;align-items:center;justify-content:center}
+#tab-renov .row-x:hover{background:var(--danger-bg);border-color:var(--danger)}
+#tab-renov .col-actions{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+#tab-renov .platform-block{--pf-color:#e8197b;margin-bottom:26px;border:1px solid var(--border);border-left:3px solid var(--pf-color);border-radius:var(--radius-sm);padding:18px 18px 16px;background:linear-gradient(180deg,color-mix(in srgb,var(--pf-color) 10%,var(--panel2)),var(--panel))}
+#tab-renov .platform-title{--pf-color:#e8197b;font-family:var(--font-display);font-size:15px;font-weight:700;color:var(--text);margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:10px;flex-wrap:wrap;gap:10px;background:color-mix(in srgb,var(--pf-color) 16%,var(--panel3));border:1px solid color-mix(in srgb,var(--pf-color) 35%,var(--border))}
+#tab-renov .platform-title > span:first-child{display:flex;align-items:center;gap:10px}
+#tab-renov .platform-title > span:first-child::before{content:'';width:10px;height:10px;border-radius:50%;background:var(--pf-color);box-shadow:0 0 10px var(--pf-color);flex-shrink:0}
+#tab-renov .subgroup-title{font-size:12px;font-weight:600;color:var(--violet);margin:6px 0 8px 0;display:flex;align-items:center;gap:8px;font-family:var(--font-body)}
+#tab-renov .badge{background:rgba(255,255,255,0.05);color:var(--brand-2);font-size:10.5px;padding:3px 9px;border-radius:20px;border:1px solid var(--border);font-family:var(--font-mono)}
+#tab-renov .badge-teal{color:var(--teal);border-color:rgba(43,217,201,0.35);background:var(--teal-bg)}
+#tab-renov .badge-violet{color:var(--violet);border-color:rgba(155,123,255,0.35);background:var(--violet-bg)}
+#tab-renov .pf-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:middle;box-shadow:0 0 8px currentColor}
+#tab-renov .price-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 4px;border-bottom:1px solid var(--border-soft);flex-wrap:wrap}
+#tab-renov .price-row.provider-price-row{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:14px 12px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px;background:rgba(255,255,255,0.012)}
+#tab-renov .price-row-top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+#tab-renov .provider-pay-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:10px;border-top:1px dashed var(--border)}
+#tab-renov .mini-label{font-size:10.5px;color:var(--faint);text-transform:uppercase;letter-spacing:.05em;font-family:var(--font-mono);white-space:nowrap}
+#tab-renov .provider-pay-row .mini-label:nth-of-type(1){color:var(--violet)}
+#tab-renov .provider-pay-row .mini-label:nth-of-type(2){color:var(--teal)}
+#tab-renov .provider-select,#tab-renov .payment-method-input{background:var(--panel3);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:7px 9px;font-size:12.5px;font-family:var(--font-body)}
+#tab-renov .provider-select{min-width:170px;cursor:pointer}
+#tab-renov .payment-method-input{flex:1;min-width:160px;font-family:var(--font-mono)}
+#tab-renov .provider-select:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 3px rgba(155,123,255,0.15)}
+#tab-renov .payment-method-input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(43,217,201,0.15)}
+#tab-renov .provider-select-final{width:100%;background:var(--panel3);border:1px solid var(--border);color:var(--text);border-radius:7px;padding:6px 8px;font-size:12px;font-family:var(--font-body);cursor:pointer}
+#tab-renov .payment-method-hint{font-size:11px;color:var(--teal);font-family:var(--font-mono);margin-top:5px;word-break:break-all}
+#tab-renov .payment-method-hint.no-match{color:var(--faint)}
+#tab-renov .quick-lookup{margin-bottom:24px;padding:20px;border:1px solid color-mix(in srgb,var(--brand) 45%,var(--border));border-radius:var(--radius-sm);background:linear-gradient(180deg,color-mix(in srgb,var(--brand) 9%,var(--panel3)),var(--panel2))}
+#tab-renov .quick-lookup-title{font-family:var(--font-display);font-size:16px;font-weight:700;color:var(--text);margin-bottom:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#tab-renov .quick-lookup .provider-select{font-size:15px;padding:12px 14px}
+#tab-renov .quick-lookup .quick-lookup-result{font-size:15px}
+#tab-renov .quick-lookup .btn-mini{font-size:13px;padding:11px 16px}
+#tab-renov .raw-label{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:8px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.04em}
+#tab-renov .stock-tray{margin-bottom:26px;padding:18px;border:1px solid rgba(43,217,201,0.35);border-radius:var(--radius-sm);background:linear-gradient(180deg,rgba(43,217,201,0.07),var(--panel))}
+#tab-renov .stock-tray-title{font-family:var(--font-display);font-size:14px;font-weight:700;color:var(--teal);margin-bottom:4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#tab-renov .stock-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px;margin-top:14px}
+#tab-renov .stock-item{--pf-color:#2bd9c9;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px;border-radius:9px;border:1px solid var(--border);border-left:3px solid var(--pf-color);background:var(--panel3);transition:border-color .15s,background .15s}
+#tab-renov .stock-item.has-units{background:color-mix(in srgb,var(--pf-color) 14%,var(--panel3));border-color:color-mix(in srgb,var(--pf-color) 50%,var(--border))}
+#tab-renov .stock-item-name{font-size:12.5px;font-weight:600;line-height:1.3}
+#tab-renov .stock-item input{width:58px;background:var(--panel);border:1px solid var(--border);color:var(--text);border-radius:7px;padding:6px 7px;font-size:13px;font-family:var(--font-mono);text-align:center}
+#tab-renov .stock-item input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(43,217,201,0.15)}
+#tab-renov .stock-prov-row{--pf-color:#2bd9c9;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px;margin-bottom:8px;border-radius:9px;border:1px solid var(--border);border-left:3px solid var(--pf-color);background:var(--panel3)}
+#tab-renov .stock-prov-name{font-size:13px;font-weight:700;min-width:140px}
+#tab-renov .stock-prov-row .provider-select{flex:1;min-width:180px}
+#tab-renov .stock-prov-row .payment-method-hint{margin-top:0;min-width:160px;flex:1}
+#tab-renov .section-label{font-size:12px;font-weight:600;color:var(--brand-2);margin-bottom:10px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.04em}
+#tab-renov .quick-lookup-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#tab-renov .quick-lookup-row .provider-select{min-width:220px;flex:1}
+#tab-renov .quick-lookup-result{margin-top:0;font-size:13px;flex:1;min-width:180px}
+#tab-renov .obs-original{font-size:10px;color:var(--faint);font-family:var(--font-mono);margin-top:4px}
+#tab-renov .price-label{font-size:13px;min-width:200px;display:flex;align-items:center}
+#tab-renov .price-label .cnt{color:var(--teal);font-size:11px;font-family:var(--font-mono);margin-left:6px}
+#tab-renov .price-input-wrap{display:flex;align-items:center;gap:8px}
+#tab-renov .price-input{width:95px;background:var(--panel3);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:8px 10px;font-size:13px;font-family:var(--font-mono);transition:border-color .15s}
+#tab-renov .price-input:focus{border-color:var(--warn);outline:none;box-shadow:0 0 0 3px rgba(255,182,72,0.15)}
+#tab-renov .currency-lbl-inline{font-size:10.5px;color:var(--faint);font-weight:600;margin-right:8px;font-family:var(--font-mono);text-transform:uppercase}
+#tab-renov .cost-cell{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}
+#tab-renov .price-edit{width:78px;padding:6px 8px;border-color:rgba(255,182,72,0.35)}
+#tab-renov .currency-toggle{color:var(--warn);border-color:rgba(255,182,72,0.4);background:var(--warn-bg);min-width:46px;text-align:center;flex-shrink:0}
+#tab-renov .currency-toggle:hover{background:rgba(255,182,72,0.2);border-color:var(--warn);color:#fff}
+#tab-renov .total-chip{display:inline-block;font-weight:700;font-family:var(--font-mono);font-size:12.5px;padding:6px 12px;border-radius:8px;color:#ffe3f0;background:color-mix(in srgb,var(--brand) 20%,var(--panel3));border:1px solid color-mix(in srgb,var(--brand) 45%,var(--border));white-space:nowrap}
+#tab-renov .total-chip.copyable{cursor:pointer;transition:.15s ease}
+#tab-renov .total-chip.copyable:hover{filter:brightness(1.18);box-shadow:0 0 0 1px var(--brand-2),0 4px 12px -2px rgba(232,25,123,0.55);transform:translateY(-1px)}
+#tab-renov .total-chip.copyable:active{transform:translateY(0)}
+#tab-renov .provider-subtotal-row td{background:rgba(155,123,255,0.08)!important;border-top:1px dashed rgba(155,123,255,0.4);border-bottom:1px solid rgba(155,123,255,0.2);padding-top:10px;padding-bottom:10px}
+#tab-renov #paymentsWrap tbody tr.paid td{background:rgba(29,219,139,0.16)!important;border-color:rgba(29,219,139,0.3)}
+#tab-renov #paymentsWrap tbody tr.paid:hover td{background:rgba(29,219,139,0.24)!important}
+#tab-renov .account-list{margin-top:6px;max-height:92px;overflow-y:auto;padding:6px 8px;background:var(--yellow-bg);border:1px solid var(--yellow-border);border-radius:7px}
+#tab-renov .account-list-title{font-size:9.5px;color:var(--yellow);text-transform:uppercase;letter-spacing:.05em;font-family:var(--font-mono);margin-bottom:3px;font-weight:600}
+#tab-renov .account-list-item{font-size:11px;color:var(--muted);font-family:var(--font-mono);line-height:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;border-radius:4px;padding:0 4px;margin:0 -4px;transition:background .12s,color .12s}
+#tab-renov .account-list-item:hover{background:rgba(255,214,10,0.22);color:var(--text)}
+#tab-renov .account-list-empty{font-size:11px;color:var(--faint);font-family:var(--font-mono)}
+#tab-renov .totals{display:flex;gap:14px;margin:14px 0 22px;flex-wrap:wrap}
+#tab-renov .total-box{flex:1;min-width:170px;background:var(--panel3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px 18px;position:relative;overflow:hidden}
+#tab-renov .total-box::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px}
+#tab-renov .total-box:nth-child(1)::before{background:var(--warn)}
+#tab-renov .total-box:nth-child(2)::before{background:var(--ok)}
+#tab-renov .total-box:nth-child(3)::before{background:var(--brand-grad)}
+#tab-renov .total-box .lbl{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-family:var(--font-mono)}
+#tab-renov .total-box .val{font-size:19px;font-weight:700;margin-top:8px;line-height:1.4;font-family:var(--font-display);font-variant-numeric:tabular-nums}
+#tab-renov .pend{color:#ffcf85} #tab-renov .pag{color:#7bf0bd} #tab-renov .gen{color:#c9c2ff}
+#tab-renov .empty{color:var(--muted);font-size:13px;padding:30px;text-align:center;font-family:var(--font-mono)}
+#tab-renov input[type=checkbox]{width:16px;height:16px;accent-color:var(--brand-2);cursor:pointer}
+#tab-renov .hint{font-size:11.5px;color:var(--faint);margin-top:10px;font-family:var(--font-mono)}
+@media (max-width:640px){#tab-renov .sub{margin-left:0}#tab-renov .price-row{flex-direction:column;align-items:flex-start}}
 </style>
 </head>
+
 <body>
-<div class="wrap">
-  <header>
-    <h1>Entrega de credenciales</h1>
-    <p>Pega el texto (Ctrl+V en cualquier parte), elige el perfil y copia.</p>
-  </header>
+<div class="wp">
 
-  <div class="cols">
-    <section class="card in">
-      <div class="field">
-        <label class="lbl" for="raw">1 · Texto de la cuenta (una o varias)</label>
-        <textarea id="raw" autofocus placeholder="CRUNCHYROLL&#10;SOPORTE 4K&#10;STREAMPLAY&#10;correo@gmail.com&#10;contraseña"></textarea>
-      </div>
-
-      <div class="field">
-        <span class="lbl">2 · Tipo de entrega</span>
-        <div class="modes">
-          <button type="button" class="pick on" id="mVenta">Venta</button>
-          <button type="button" class="pick" id="mRenov">Renovación</button>
-        </div>
-        <div class="renov" id="renovBox">
-          <label class="chk"><input type="checkbox" id="useNew" checked> Nueva clave (todas las cuentas)</label>
-          <input id="newpass" type="text" placeholder="Nueva contraseña" aria-label="Contraseña del mes">
-          <p class="sub">Marcado: las cuentas usan esta clave (HBO MAX lleva 2026 adicional; Crunchyroll mantiene la suya). Desmarcado: cada cuenta mantiene su clave.</p>
-          <details class="per" id="perPass" hidden>
-            <summary>Nueva clave por cuenta</summary>
-            <div class="perlist" id="perPassList"></div>
-          </details>
-        </div>
-      </div>
-
-      <div class="field gift" id="giftField" hidden>
-        <span class="lbl">Regalo · ¿de qué plataforma es?</span>
-        <div class="gplats" id="giftPlats"></div>
-      </div>
-
-      <div class="field">
-        <span class="lbl">3 · Número de perfil (todas las cuentas)</span>
-        <div class="profiles" id="profiles"></div>
-        <p class="hint">Si el texto ya trae número de perfil, se usa ese. Puedes cambiarlo por cuenta abajo.</p>
-        <details class="per" id="perProf" open hidden>
-          <summary>Perfil por cuenta</summary>
-          <div class="perlist" id="perProfList"></div>
-        </details>
-      </div>
-
-      <div class="field">
-        <span class="lbl">4 · Script del sistema (acceso a cuentas)</span>
-        <div class="smodes">
-          <button type="button" class="pick on" data-s="junto">Junto a las credenciales</button>
-          <button type="button" class="pick" data-s="aparte">Como bloque aparte</button>
-          <button type="button" class="pick off" data-s="quitar">Quitar script de credenciales</button>
-        </div>
-      </div>
-
-      <div class="info">
-        <div><span>Cuentas</span><strong id="iCount">0</strong></div>
-        <div><span>Tipo</span><strong id="iKind">Venta</strong></div>
-      </div>
-
-      <button type="button" class="ghost" id="clear">Limpiar todo</button>
+  <!-- ============ 1) BARRA LATERAL ============ -->
+  <aside class="wp-side" id="wp-side">
+    <section class="sb-sec">
+      <div class="sb-title">Activar TV</div>
+      <div class="sb-tv-list" id="sbTv"></div>
     </section>
-
-    <section class="card out">
-      <div class="head">
-        <span class="lbl">5 · Mensajes listos</span>
-        <span id="status"></span>
+    <section class="sb-sec">
+      <div class="sb-title">Buscar medio de pago</div>
+      <div class="sb-search">
+        <input type="text" id="sbSearch" placeholder="Proveedor… (ej. Zona)" autocomplete="off" aria-label="Buscar proveedor">
+        <div class="sb-sugg" id="sbSugg"></div>
       </div>
-      <button type="button" id="copyAll">Copiar mensaje</button>
-      <div class="msg script" id="scriptBox" hidden>
-        <div class="top"><span><b>Script del sistema</b> · bloque aparte</span></div>
-        <textarea id="scriptTa" spellcheck="false" aria-label="Script del sistema (editable)"></textarea>
-        <button type="button" id="copyScript">Copiar script</button>
-      </div>
-      <div id="list"></div>
+      <div id="sbResult"><div class="sb-empty">Escribe un proveedor para ver su método de pago.</div></div>
     </section>
+  </aside>
+
+  <!-- ============ 2) ZONA CENTRAL ============ -->
+  <main class="wp-main">
+    <div class="wp-top">
+      <div class="wp-brand"><div class="wp-mark"><span></span><span></span><span></span><span></span></div><span><span class="accent">Wave Play</span> · Panel</span></div>
+      <nav class="wp-tabs" role="tablist">
+        <button type="button" class="wp-tab" role="tab" data-tab="cred" aria-selected="true">Credenciales</button>
+        <button type="button" class="wp-tab" role="tab" data-tab="renov" aria-selected="false">Renovador</button>
+      </nav>
+    </div>
+    <div class="wp-panes" id="wpPanes">
+
+      <!-- ===== Pestaña CREDENCIALES (archivo 1) ===== -->
+      <section id="tab-cred" class="wp-pane">
+        <div class="wrap">
+          <header>
+            <h1>Entrega de credenciales</h1>
+            <p>Pega el texto (Ctrl+V en cualquier parte), elige el perfil y copia.</p>
+          </header>
+          <div class="cols">
+            <section class="card in">
+              <div class="field">
+                <label class="lbl" for="cr-raw">1 · Texto de la cuenta (una o varias)</label>
+                <textarea id="cr-raw" autofocus="" placeholder="CRUNCHYROLL
+SOPORTE 4K
+STREAMPLAY
+correo@gmail.com
+contraseña"></textarea>
+              </div>
+              <div class="field">
+                <span class="lbl">2 · Tipo de entrega</span>
+                <div class="modes">
+                  <button type="button" class="pick on" id="cr-mVenta">Venta</button>
+                  <button type="button" class="pick" id="cr-mRenov">Renovación</button>
+                </div>
+                <div class="renov" id="cr-renovBox">
+                  <label class="chk"><input type="checkbox" id="cr-useNew" checked=""> Nueva clave (todas las cuentas)</label>
+                  <input id="cr-newpass" type="text" placeholder="Nueva contraseña" aria-label="Contraseña del mes">
+                  <label class="chk"><input type="checkbox" id="cr-gracias" checked=""> Incluir «Gracias por su compra»</label>
+                  <p class="sub">Marcado: las cuentas usan esta clave (HBO MAX lleva 2026 adicional; Crunchyroll mantiene la suya). Desmarcado: cada cuenta mantiene su clave.</p>
+                  <details class="per" id="cr-perPass" hidden="">
+                    <summary>Nueva clave por cuenta</summary>
+                    <div class="perlist" id="cr-perPassList"></div>
+                  </details>
+                </div>
+              </div>
+              <div class="field gift" id="cr-giftField" hidden="">
+                <span class="lbl">Regalo · ¿de qué plataforma es?</span>
+                <div class="gplats" id="cr-giftPlats"></div>
+              </div>
+              <div class="field">
+                <span class="lbl">3 · Número de perfil (todas las cuentas)</span>
+                <div class="profiles" id="cr-profiles"></div>
+                <p class="hint">Si el texto ya trae número de perfil, se usa ese. Puedes cambiarlo por cuenta abajo.</p>
+                <details class="per" id="cr-perProf" open="" hidden="">
+                  <summary>Perfil por cuenta</summary>
+                  <div class="perlist" id="cr-perProfList"></div>
+                </details>
+              </div>
+              <div class="field">
+                <span class="lbl">4 · Script del sistema (acceso a cuentas)</span>
+                <div class="smodes">
+                  <button type="button" class="pick on" data-s="junto">Junto a las credenciales</button>
+                  <button type="button" class="pick" data-s="aparte">Como bloque aparte</button>
+                  <button type="button" class="pick off" data-s="quitar">Quitar script de credenciales</button>
+                </div>
+              </div>
+              <div class="info">
+                <div><span>Cuentas</span><strong id="cr-iCount">0</strong></div>
+                <div><span>Tipo</span><strong id="cr-iKind">Venta</strong></div>
+              </div>
+              <button type="button" class="ghost" id="cr-clear">Limpiar todo</button>
+            </section>
+            <section class="card out">
+              <div class="head">
+                <span class="lbl">5 · Mensajes listos</span>
+                <span id="cr-status"></span>
+              </div>
+              <button type="button" id="cr-copyAll">Copiar mensaje</button>
+              <div class="msg script" id="cr-scriptBox" hidden="">
+                <div class="top"><span><b>Script del sistema</b> · bloque aparte</span></div>
+                <textarea id="cr-scriptTa" spellcheck="false" aria-label="Script del sistema (editable)"></textarea>
+                <button type="button" id="cr-copyScript">Copiar script</button>
+              </div>
+              <div id="cr-list"></div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Pestaña RENOVADOR (archivo 2) ===== -->
+      <section id="tab-renov" class="wp-pane" hidden="">
+<div class="app-shell">
+<div class="app-header">
+  <div class="signal-mark"><span></span><span></span><span></span><span></span><span></span></div>
+  <h1><span class="accent">Wave Play</span> — Organizador de Renovaciones y Stock del Día</h1>
+</div>
+<div class="sub">panel de control · renovaciones diarias · stock y proveedores</div>
+<div class="steps">
+  <div class="step-pill" id="pill-1" onclick="goStep(1)">1. Pegar</div>
+  <div class="step-pill" id="pill-2" onclick="goToStep2()">2. Revisar</div>
+  <div class="step-pill" id="pill-3" onclick="goPricing()">3. Precios + Stock</div>
+  <div class="step-pill" id="pill-4" onclick="generarFinal()">4. Tablas Finales</div>
+</div>
+<!-- STEP 1 -->
+<div class="card" id="step1">
+  <h2>Paso 1 — Método de pago y listado crudo</h2>
+  <div class="quick-lookup">
+    <div class="quick-lookup-title">🔎 Búsqueda rápida de método de pago <span class="badge">no requiere el listado</span></div>
+    <div class="quick-lookup-row">
+      <input type="text" id="quickProviderInput" class="provider-select" list="providerNamesList" placeholder="Escribe el nombre del proveedor..." oninput="quickLookupProvider(this.value)">
+      <span id="quickLookupResult" class="payment-method-hint quick-lookup-result">—</span>
+      <button class="btn-mini" onclick="copyQuickLookup()">💳 Copiar</button>
+    </div>
+  </div>
+  <div class="raw-label">📋 Listado crudo de cuentas</div>
+  <textarea id="rawInput" placeholder="Pega aquí el listado completo de cuentas de manera libre..."></textarea>
+  <div class="hint">Acepta el formato nuevo (NETFLIX / PREMIUM 4K / ALLCHEAP / correo / clave / * perfiles / AAAA-MM-DD / 17 DÍAS REST.) y también el formato anterior. Los perfiles se ignoran y los correos repetidos se cuentan una sola vez.</div>
+  <div class="stock-tray" style="margin-top:20px; margin-bottom:0;">
+    <div class="stock-tray-title">🛒 ¿Necesitas más stock? <span class="badge badge-teal">opcional</span></div>
+    <div class="hint" style="margin-top:0;">Escribe cuántas unidades nuevas quieres comprar de cada plataforma. En el siguiente paso eliges el proveedor.</div>
+    <div class="stock-grid" id="stockTrayGrid"></div>
+  </div>
+  <div class="row">
+    <button class="btn-primary" onclick="organizar()">Organizar Todo</button>
   </div>
 </div>
+<datalist id="providerNamesList"></datalist>
+<!-- STEP 2 -->
+<div class="card" id="step2" style="display:none;">
+  <h2>Paso 2 — Proveedores del stock y revisión</h2>
+  <div class="stock-tray" id="stockProvidersBox" style="display:none;">
+    <div class="stock-tray-title">🛒 Stock nuevo a comprar <span class="badge badge-teal">elige el proveedor</span></div>
+    <div class="hint" style="margin-top:0;">Escribe o elige a qué proveedor le vas a comprar cada plataforma. El método de pago se completa solo.</div>
+    <div id="stockProvidersWrap" style="margin-top:12px;"></div>
+  </div>
+  <div class="section-label">Cuentas filtradas de tu listado (editable)</div>
+  <div id="previewTableWrap"></div>
+  <div class="hint">Haz clic en cualquier celda para corregirla antes de continuar.</div>
+  <div class="row">
+    <button class="btn-primary" onclick="goPricing()">Continuar a precios →</button>
+    <button class="btn-ghost" onclick="goStep(1)">← Volver</button>
+  </div>
+</div>
+<!-- STEP 3 -->
+<div class="card" id="step3" style="display:none;">
+  <h2>Paso 3 — Asignación de Costos y Compra de Stock Nuevo</h2>
+  <div class="hint" style="margin-bottom: 16px;">Rellena el precio unitario en la columna correspondiente (Dólares o Soles).</div>
+  <div id="pricingWrap"></div>
+  <div class="price-row provider-price-row" data-provider-key="youtube" style="border-top: 2px dashed var(--border); margin-top: 24px; padding-top: 16px;">
+    <div class="price-row-top">
+      <div class="price-label" style="font-weight:700; color:var(--brand-2);">YouTube <span class="badge" style="margin-left:8px;">Manual / Stock</span></div>
+      <div class="price-input-wrap">
+        <input type="number" id="ytManualCount" class="price-input" style="width:75px;" min="0" placeholder="Cant." oninput="updateYoutubeManual()">
+        <span class="currency-lbl-inline">und</span>
+        <input type="number" id="ytManualPriceUSDT" class="price-input" min="0" step="0.01" placeholder="0.00" oninput="updateYoutubeManualPrice('USDT')">
+        <span class="currency-lbl-inline">USDT</span>
+        <input type="number" id="ytManualPriceSoles" class="price-input" min="0" step="0.01" placeholder="0.00" oninput="updateYoutubeManualPrice('S/.')">
+        <span class="currency-lbl-inline">S/.</span>
+      </div>
+    </div>
+    <div class="provider-pay-row">
+      <span class="mini-label">Proveedor de pago</span>
+      <input type="text" class="provider-select" id="ytProviderInput" list="providerNamesList" placeholder="Buscar o escribir proveedor..." oninput="onProviderTextInput('youtube', null, this.value)">
+      <span class="mini-label">Método de pago</span>
+      <input type="text" class="payment-method-input" id="ytPaymentMethodInput" placeholder="Cuenta / correo / wallet" oninput="updatePaymentMethodText('youtube', null, this.value)">
+    </div>
+  </div>
+  <div style="margin-top: 24px; font-size: 12px; color: var(--brand-2); font-weight: 600; padding-bottom: 8px; border-bottom: 1px solid var(--border); font-family: var(--font-mono); text-transform:uppercase; letter-spacing:.04em;">
+    🛠️ Lotes Adicionales / Registro de Stock Nuevo para Comprar
+  </div>
+  <div id="customRowsWrap"></div>
+  <div class="row" style="margin-top:20px;">
+    <button class="btn-primary" onclick="generarFinal()">Generar Todo →</button>
+    <button class="btn-ghost" onclick="goStep(2)">← Volver</button>
+  </div>
+</div>
+<!-- STEP 4 -->
+<div class="card" id="paymentsCard" style="display:none;">
+  <h2>Desglose de pagos a proveedores</h2>
+  <div class="totals">
+    <div class="total-box"><div class="lbl">Pendiente</div><div class="val pend" id="totPend"></div></div>
+    <div class="total-box"><div class="lbl">Pagado</div><div class="val pag" id="totPaid"></div></div>
+    <div class="total-box"><div class="lbl">General Total</div><div class="val gen" id="totGen"></div></div>
+  </div>
+  <div class="row" style="margin-top:6px; margin-bottom:4px; gap:12px;">
+    <button class="btn-primary" onclick="window.open('https://www.binance.com/es/my/payment/send','_blank')">💸 PAGAR A BINANCE ID</button>
+    <button class="btn-primary" onclick="window.open('https://www.binance.com/es/my/wallet/account/main/withdrawal/crypto/USDT','_blank')">🏦 PAGAR A BILLETERA BINANCE</button>
+    <button class="btn-whatsapp" onclick="copyWhatsappSummary()">📲 Copiar resumen para WhatsApp</button>
+  </div>
+  <div id="paymentsWrap"></div>
+  <div class="row">
+    <button class="btn-ghost" onclick="reset()">↺ Empezar de nuevo</button>
+  </div>
+</div>
+<div class="card" id="step4" style="display:none;">
+  <h2>Paso 4 — Tablas Organizadas y Desglose</h2>
+  <div class="hint" style="margin-bottom:16px;">Estructura con sangría derecha para subgrupos. Copia de forma Global (Plataforma), por Subgrupo (Proveedor) o Individual (Correo).</div>
+  <div id="finalTablesWrap"></div>
+</div>
+</div>
+      </section>
+
+    </div>
+  </main>
+
+</div>
+<div class="toast" id="toast"></div>
 
 <script>
+/* =========================================================================
+   CONFIGURACIÓN EDITABLE — Wave Play · Panel de trabajo diario
+   Todo lo que cambia seguido está aquí. Se define UNA sola vez y lo leen
+   todas las secciones del panel (Credenciales, Renovador y buscador lateral).
+   ========================================================================= */
+
+/* >>> CLAVE DEL MES (cambiar cada mes) <<<  — Credenciales › Renovación */
+const CLAVE_MES = 'roma2026';
+const EXTRA_HBO = '2026'; // HBO MAX: clave del mes + este texto
+/* Cierre automático del mensaje de Renovación (se puede desmarcar en la pestaña) */
+const GRACIAS_TEXTO = '¡Gracias por su compra!';
+
+/* ── Enlaces de "Activar TV" (barra lateral) ──
+   color = color de marca del botón · texto = color de la letra sobre ese fondo */
+const ACTIVAR_TV = [
+  { nombre: 'NETFLIX',  url: 'https://netflix.com/tv8',               color: '#E50914', texto: '#ffffff' },
+  { nombre: 'DISNEY',   url: 'http://disneyplus.com/begin',           color: '#1E5BFF', texto: '#ffffff' },
+  { nombre: 'MOVISTAR', url: 'https://tv.movistar.com.pe/landing',    color: '#5BC500', texto: '#08140a' },
+  { nombre: 'DGO',      url: 'https://www.directvgo.com/activar-tv',  color: '#00B4F0', texto: '#04121a' },
+  { nombre: 'PRIME',    url: 'http://PrimeVideo.com/mytv',            color: '#FF9900', texto: '#1a1000' }
+];
+
+/* ── Métodos de pago por proveedor ──
+   Lo leen el Renovador y el buscador lateral. */
+const PROVIDER_PAYMENTS = {
+  'Netfly': '17692162',
+  'Zona': 'nndez1234@gmail.com',
+  'Ecuacine': 'https://t.me/EcuacineBot',
+  'Woo': 'https://wowstorepro.com/catalog/orders',
+  'Carrito': '1011770591',
+  'Movistar': '941893612',
+  'Michi': '976132716',
+  'Allcheap': 'Mr_nike45@hotmail.com',
+  'Alex correos': '281736466',
+  'Qaway': 'astri_3@hotmail.com',
+  'Imperio': '585003592',
+  'Boxtmail': '917494877',
+  'Streamplay': '904013433',
+  'Pablo': 'Thedrez61@gmail.com',
+  'DAMI': '412213261',
+  'Johen': '355980472',
+  'Johen 1': '355980472',
+  'Johen 2': '355980472',
+  'Kurozaky correos': '38436512',
+  'BLIX': 'blixprime@gmail.com',
+  'CARLIN': '449422611',
+  'ANDREINA': '471531201',
+  'IPTV Premium': '46793653',
+  'Ederson': 'ederame8@gmail.com',
+  'YPP': '0x0529ecce838e9c23ec1cc421d27d3447b95e52b2',
+  'YPPest': '0x0529ecce838e9c23ec1cc421d27d3447b95e52b2',
+  'Sofi correos': '1248416753',
+  'Cyber': '910016266',
+  'SH': 'https://nfmail.online/panel',
+  'Otros': '',
+  'Luis ': '353963220',
+  'RusselPLATA': '25',
+  'RusselORO': '27',
+  'CHIGUI': 'https://chiguistore.com/mi-cuenta/',
+  'Wow tarjetas': '1253616962',
+  'Javy tarjetas': '434355728'
+};
+
+/* ── Tipo de método de pago por proveedor (etiqueta visual) ──
+   Valores EXACTOS: 'YAPE' | 'PLIN' | 'BINANCE ID' | 'BILLETERA CRIPTO' | 'WEB' | 'OTRO'
+   Si un proveedor no aparece aquí, se muestra "OTRO". */
+const PROVIDER_PAYMENT_TYPES = {
+  'Netfly': 'BINANCE ID',
+  'Zona': 'BINANCE ID',
+  'Ecuacine': 'WEB',
+  'Woo': 'WEB',
+  'Carrito': 'BINANCE ID',
+  'Movistar': 'YAPE',
+  'Michi': 'YAPE',
+  'Allcheap': 'BINANCE ID',
+  'Alex correos': 'BINANCE ID',
+  'Qaway': 'BINANCE ID',
+  'Imperio': 'BINANCE ID',
+  'Boxtmail': 'YAPE',
+  'Streamplay': 'YAPE',
+  'Pablo': 'BINANCE ID',
+  'DAMI': 'BINANCE ID',
+  'Johen': 'BINANCE ID',
+  'Johen 1': 'BINANCE ID',
+  'Johen 2': 'BINANCE ID',
+  'Kurozaky correos': 'BINANCE ID',
+  'BLIX': 'BINANCE ID',
+  'CARLIN': 'BINANCE ID',
+  'ANDREINA': 'BINANCE ID',
+  'IPTV Premium': 'BINANCE ID',
+  'Ederson': 'BINANCE ID',
+  'YPP': 'BILLETERA CRIPTO',
+  'YPPest': 'BILLETERA CRIPTO',
+  'Sofi correos': 'BINANCE ID',
+  'Cyber': 'YAPE',
+  'SH': 'WEB',
+  'Luis ': 'BINANCE ID',
+  'RusselPLATA': 'PLIN',
+  'RusselORO': 'PLIN',
+  'CHIGUI': 'WEB'
+};
+/* Clase de color de cada tipo (estilos .ptype-* arriba) */
+const PAYMENT_TYPE_CLASSES = {
+  'YAPE': 'ptype-yape',
+  'PLIN': 'ptype-plin',
+  'BINANCE ID': 'ptype-binance',
+  'BILLETERA CRIPTO': 'ptype-cripto',
+  'WEB': 'ptype-web',
+  'OTRO': 'ptype-otro'
+};
+
+/* ── Alias de proveedores ──
+   'NOMBRE COMO APARECE EN EL LISTADO': 'Nombre exacto en PROVIDER_PAYMENTS' */
+const PROVIDER_ALIASES = {
+  'CHIGUISTORE': 'CHIGUI',
+  'CHIGUI STORE': 'CHIGUI',
+  'ZONA ZERO': 'Zona'
+};
+
+/* ── Precios por plataforma + proveedor ('Plataforma||Proveedor') ── */
+const PRICING_RULES = {
+  'Prime Video||BLIX': {price: 2, currency: 'USDT'},
+  'Prime Video||Qaway': {price: 1.5, currency: 'USDT'},
+  'Prime Video||Streamplay': {price: 8, currency: 'S/.'},
+  'Disney+||Zona': {price: 5.5, currency: 'USDT'},
+  'Disney+||Boxtmail': {price: 27, currency: 'S/.'},
+  'Disney+||Qaway': {price: 5, currency: 'USDT'},
+  'Disney+||Streamplay': {price: 20, currency: 'S/.'},
+  'Disney+||Cyber': {price: 22, currency: 'S/.'},
+  'DGO||Michi': {price: 25, currency: 'S/.'},
+  'YouTube Premium||Condori': {price: 5, currency: 'S/.'},
+  'DGO||RusselORO': {price: 25, currency: 'S/.'},
+  'DGO||RusselPLATA': {price: 23.5, currency: 'S/.'},
+  'Crunchyroll||Chigui': {price: 2, currency: 'USDT'},
+  'Crunchyroll||Streamplay': {price: 6, currency: 'S/.'},
+  'Paramount+||Ederson': {price: 1, currency: 'USDT'},
+  'Netflix||Allcheap': {price: 10, currency: 'USDT'},
+  'Netflix||Johen': {price: 10, currency: 'USDT'},
+  'Netflix||Johen 1': {price: 9, currency: 'USDT'},
+  'Netflix||Johen 2': {price: 9.5, currency: 'USDT'},
+  'Netflix||YPP': {price: 10.8, currency: 'USDT'},
+  'Netflix||SH': {price: 10, currency: 'USDT'},
+  'Netflix||DAMI': {price: 9, currency: 'USDT'},
+  'Netflix||Carrito': {price: 10, currency: 'USDT'},
+  'Netflix||Streamplay': {price: 39, currency: 'S/.'},
+  'Netflix||ANDREINA': {price: 11, currency: 'USDT'},
+  'Netflix||Pablo': {price: 12, currency: 'USDT'},
+  'Netflix||YPPest': {price: 5.3, currency: 'USDT'},
+  'Netflix||Aluria': {price: 35, currency: 'S/.'},
+  'Crunchyroll||Qaway': {price: 1.5, currency: 'USDT'},
+  'Crunchyroll||Wow': {price: 1.7, currency: 'USDT'},
+  'YouTube Premium||': {price: 5, currency: 'S/.'}
+};
+
+/* =========================================================================
+   COPIAR + TOAST (sistema único para todo el panel)
+   ========================================================================= */
+window.WP = { tab: 'cred' };
+function wpToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._t);
+  t._t = setTimeout(()=>t.classList.remove('show'), 1800);
+}
+function wpCopy(text){
+  return new Promise(function(resolve){
+    function fallback(){
+      const prev = document.activeElement;
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly','');
+      ta.style.position = 'fixed'; ta.style.opacity = '0'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch(e) {}
+      document.body.removeChild(ta);
+      if(prev && prev.focus) { try { prev.focus({preventScroll:true}); } catch(e) {} }
+      resolve(ok);
+    }
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(()=>resolve(true), fallback);
+    } else { fallback(); }
+  });
+}
+</script>
+
+<script>
+/* =========================================================================
+   ARCHIVO 2 · ORGANIZADOR DE RENOVACIONES Y STOCK DEL DÍA
+   Lógica original. Cambios: PROVIDER_PAYMENTS, PROVIDER_PAYMENT_TYPES,
+   PAYMENT_TYPE_CLASSES, PROVIDER_ALIASES y PRICING_RULES viven en la
+   configuración de arriba; showToast/executeCopy usan el sistema único.
+   ========================================================================= */
+let accounts = [];
+let groups = {};
+let youtubeRow = { platform: 'YouTube', count: 0, price: 0, currency: 'USDT', paid: false, providerName: '', paymentMethod: '' };
+const STOCK_TRAY_PLATFORMS = ['Netflix','Disney+','Paramount+','YouTube','Prime Video','Crunchyroll','HBO Max','DirecTV','Spotify','Gmails','Créditos Flujo','Créditos IPTV'];
+const STOCK_TRAY_COLORS = {'YouTube':'#FF3B3B','DirecTV':'#4C9AFF','Gmails':'#EA4335','Créditos Flujo':'#9B7BFF','Créditos IPTV':'#FFB648'};
+const PRESET_STOCK = STOCK_TRAY_PLATFORMS.filter(p => p !== 'YouTube');
+const FREE_CUSTOM_ROWS = 5;
+function makeCustomRows(){
+  const presets = PRESET_STOCK.map(p => ({ platform: p, preset: true, count: 0, price: 0, priceSet:false, currency: 'USDT', paid: false, providerName: '', paymentMethod: '' }));
+  const free = Array.from({ length: FREE_CUSTOM_ROWS }, () => ({ platform: '', preset: false, count: 0, price: 0, priceSet:false, currency: 'USDT', paid: false, providerName: '', paymentMethod: '' }));
+  return presets.concat(free);
+}
+let customRows = makeCustomRows();
+const PLATFORM_PATTERNS = [
+  {name:'Prime Video', re:/prime\s*video|amazon\s*prime/i},
+  {name:'Disney+', re:/disney\s*\+|disney\s*plus|\bdisney\b/i},
+  {name:'Star+', re:/star\s*\+|star\s*plus/i},
+  {name:'DGO', re:/\bdgo|directv\s*go/i},
+  {name:'YouTube Premium', re:/youtube\s*premium|youtube\s*prem/i},
+  {name:'Crunchyroll', re:/crunchyroll/i},
+  {name:'ViX', re:/\bvix/i},
+  {name:'Apple TV+', re:/apple\s*tv/i},
+  {name:'Spotify', re:/spotify/i},
+  {name:'Deezer', re:/deezer/i},
+  {name:'Plex', re:/\bplex/i},
+  {name:'Netflix', re:/netflix/i},
+  {name:'HBO Max', re:/hbo\s*max|\bmax\b/i},
+  {name:'Paramount+', re:/paramount/i},
+  {name:'Temporales', re:/temporal(es)?/i},
+];
+const PLATFORM_COLORS = {
+  'Netflix': '#E50914', 'Disney+': '#1EA0E6', 'Star+': '#12CDD4', 'DGO': '#4C9AFF', 'YouTube Premium': '#FF3B3B',
+  'Crunchyroll': '#F47521', 'ViX': '#FF5A36', 'Apple TV+': '#C7C9CC', 'Spotify': '#1DB954', 'Deezer': '#A238FF',
+  'Plex': '#E5A00D', 'HBO Max': '#7B2FF7', 'Paramount+': '#3C82F6', 'Temporales': '#8B8FA3', 'Otros': '#E8197B'
+};
+function getPlatformColor(name){ return PLATFORM_COLORS[name] || '#E8197B'; }
+function findPricingRule(platform, provider){
+  const target = (platform + '||' + (provider || '')).trim().toLowerCase();
+  const key = Object.keys(PRICING_RULES).find(k => k.trim().toLowerCase() === target);
+  return key ? PRICING_RULES[key] : null;
+}
+const PROVIDER_NAMES = Object.keys(PROVIDER_PAYMENTS);
+function getPaymentTypeForProvider(providerName){
+  const pname = (providerName || '').trim();
+  if(!pname) return 'OTRO';
+  const match = PROVIDER_NAMES.find(p => p.trim().toLowerCase() === pname.toLowerCase());
+  const type = PROVIDER_PAYMENT_TYPES[match || pname];
+  return type || 'OTRO';
+}
+function paymentTypeBadgeHtml(providerName){
+  const type = getPaymentTypeForProvider(providerName);
+  const cls = PAYMENT_TYPE_CLASSES[type] || PAYMENT_TYPE_CLASSES['OTRO'];
+  return `<span class="payment-type-badge ${cls}">${escapeHtml(type)}</span>`;
+}
+function totalCellContent(total, currency, providerName){
+  return `<div style="display:flex; flex-direction:column; align-items:flex-start; gap:4px;">${totalChipHtml(total, currency)}${paymentTypeBadgeHtml(providerName)}</div>`;
+}
+function findProviderMatch(name){
+  if(!name) return '';
+  const norm = name.trim().toLowerCase();
+  const hit = PROVIDER_NAMES.find(p => p.trim().toLowerCase() === norm);
+  return hit || '';
+}
+function normalizeProvider(raw){
+  const txt = (raw || '').trim();
+  if(!txt) return 'Sin Proveedor';
+  const up = txt.toUpperCase();
+  for(const [alias, real] of Object.entries(PROVIDER_ALIASES)){
+    if(alias.trim().toUpperCase() === up) return real;
+  }
+  const full = findProviderMatch(txt);
+  if(full) return full;
+  const first = txt.split(/\s+/)[0];
+  return findProviderMatch(first) || txt;
+}
+function escapeHtml(str){
+  return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function escapeJsStr(str){
+  return String(str).replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+}
+function isUrlLike(str){
+  return !!str && /^https?:\/\//i.test(str.trim());
+}
+function paymentButtonLabel(method){
+  return isUrlLike(method) ? '🔗 Abrir Web' : '💳 Método';
+}
+function buildProviderDatalistOptions(){
+  return PROVIDER_NAMES.map(p => `<option value="${escapeHtml(p)}">`).join('');
+}
+function getPayEntity(kind, key){
+  if(kind==='group') return groups[key];
+  if(kind==='youtube') return youtubeRow;
+  if(kind==='custom') return customRows[key];
+  return null;
+}
+function providerStep3Selector(kind, key){
+  const id = kind==='youtube' ? 'youtube' : `${kind}-${key}`;
+  return `.provider-price-row[data-provider-key="${id}"]`;
+}
+function providerStep4Selector(kind, key){
+  if(kind==='group') return `tr[data-key="${CSS.escape(String(key))}"]`;
+  if(kind==='youtube') return `tr[data-row-type="youtube"]`;
+  return `tr[data-row-type="custom"][data-idx="${key}"]`;
+}
+function syncProviderControls(kind, key, providerName, paymentMethod){
+  const row3 = document.querySelector(providerStep3Selector(kind, key));
+  if(row3){
+    const sel = row3.querySelector('.provider-select');
+    if(sel) sel.value = providerName;
+    const inp = row3.querySelector('.payment-method-input');
+    if(inp) inp.value = paymentMethod;
+  }
+  const row4 = document.querySelector(providerStep4Selector(kind, key));
+  if(row4){
+    const sel = row4.querySelector('.provider-select-final');
+    if(sel) sel.value = providerName;
+    const hint = row4.querySelector('.payment-method-hint');
+    if(hint) hint.textContent = paymentMethod || 'Sin método asignado';
+  }
+}
+function updateProviderSelection(kind, key, providerName){
+  const ent = getPayEntity(kind, key); if(!ent) return;
+  ent.providerName = providerName;
+  ent.paymentMethod = PROVIDER_PAYMENTS[providerName] || '';
+  syncProviderControls(kind, key, providerName, ent.paymentMethod);
+  renderPayments();
+}
+function onProviderTextInput(kind, key, typedValue){
+  const match = findProviderMatch(typedValue);
+  if(match){
+    updateProviderSelection(kind, key, match);
+    return;
+  }
+  const ent = getPayEntity(kind, key); if(!ent) return;
+  ent.providerName = typedValue;
+  syncProviderControls(kind, key, typedValue, ent.paymentMethod);
+}
+function updatePaymentMethodText(kind, key, val){
+  const ent = getPayEntity(kind, key); if(!ent) return;
+  ent.paymentMethod = val;
+}
+function copyPaymentMethod(kind, key){
+  const ent = getPayEntity(kind, key); if(!ent) return;
+  if(!ent.paymentMethod || !ent.paymentMethod.trim()){ showToast('Este proveedor no tiene método de pago asignado'); return; }
+  if(isUrlLike(ent.paymentMethod)){
+    window.open(ent.paymentMethod.trim(), '_blank');
+    markEntityPaid(kind, key, true);
+    return;
+  }
+  executeCopy(ent.paymentMethod, '¡Método de pago copiado! ✓');
+  markEntityPaid(kind, key, true);
+}
+function toggleEntityCurrency(kind, key){
+  const ent = getPayEntity(kind, key); if(!ent) return;
+  ent.currency = ent.currency === 'USDT' ? 'S/.' : 'USDT';
+  renderPayments();
+}
+function markEntityPaid(kind, key, paidVal){
+  const ent = getPayEntity(kind, key); if(!ent) return;
+  ent.paid = paidVal;
+  const row4 = document.querySelector(providerStep4Selector(kind, key));
+  if(row4){
+    row4.classList.toggle('paid', paidVal);
+    const cb = row4.querySelector('td:first-child input[type="checkbox"]');
+    if(cb) cb.checked = paidVal;
+  }
+  if(kind === 'group'){
+    const rowAccounts = document.querySelector(`tr[data-key="${CSS.escape(String(key))}-accounts"]`);
+    if(rowAccounts) rowAccounts.classList.toggle('paid', paidVal);
+  }
+  updateTotals();
+}
+let quickLookupMethod = '';
+function quickLookupProvider(typed){
+  const resultEl = document.getElementById('quickLookupResult');
+  const match = findProviderMatch(typed);
+  if(match){
+    quickLookupMethod = PROVIDER_PAYMENTS[match];
+    resultEl.textContent = `${match}: ${quickLookupMethod}`;
+    resultEl.classList.remove('no-match');
+  } else {
+    quickLookupMethod = '';
+    resultEl.textContent = typed.trim() ? 'Sin coincidencia con la lista de proveedores' : '—';
+    resultEl.classList.add('no-match');
+  }
+}
+function copyQuickLookup(){
+  if(!quickLookupMethod){ showToast('Escribe (o elige) un proveedor válido primero'); return; }
+  executeCopy(quickLookupMethod, '¡Método de pago copiado! ✓');
+}
+const EMAIL_RE = /[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}/;
+const DATE_RE = /\b(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{2,4})\b/;
+const ISO_DATE_RE = /\b(\d{4})[\/\-\.](\d{1,2})[\/\-\.](\d{1,2})\b/;
+const STATUS_RE = /d[ií]as?\s*rest|vencid/i;
+const NOTE_ONLY_RE = /reemplazo/i;
+const PROFILE_RE = /^[\*•·]|^perfil\b/i;
+function isProfileLine(line){ return PROFILE_RE.test(line || ''); }
+function isPlatformLine(line){
+  return PLATFORM_PATTERNS.some(p => p.re.test(line));
+}
+function parseDateLine(line){
+  if(!line) return null;
+  let m = line.match(ISO_DATE_RE);
+  if(m) return {y:parseInt(m[1]), mo:parseInt(m[2]), d:parseInt(m[3]), iso:true};
+  m = line.match(DATE_RE);
+  if(m){
+    let y = parseInt(m[3]);
+    if(y < 100) y += 2000;
+    return {y, mo:parseInt(m[2]), d:parseInt(m[1]), iso:false};
+  }
+  return null;
+}
+/* Toast único del panel */
+function showToast(msg){ wpToast(msg); }
+function setPill(n){
+  for(let i=1;i<=4;i++){
+    const p = document.getElementById('pill-'+i);
+    p.classList.remove('active','done');
+    if(i<n) p.classList.add('done');
+    if(i===n) p.classList.add('active');
+  }
+}
+function goStep(n){
+  for(let i=1;i<=4;i++){
+    document.getElementById('step'+i).style.display = (i===n)?'block':'none';
+  }
+  if(n!==4) document.getElementById('paymentsCard').style.display='none';
+  if(n===2) renderStockProviders();
+  setPill(n);
+}
+function stockTrayColor(name){
+  return STOCK_TRAY_COLORS[name] || getPlatformColor(name);
+}
+function getStockTrayCount(name){
+  if(name === 'YouTube') return youtubeRow.count || 0;
+  const row = customRows.find(r => r.preset && r.platform === name);
+  return row ? (row.count || 0) : 0;
+}
+function renderStockTray(){
+  const grid = document.getElementById('stockTrayGrid');
+  if(!grid) return;
+  grid.innerHTML = STOCK_TRAY_PLATFORMS.map(name => {
+    const c = getStockTrayCount(name);
+    return `<label class="stock-item ${c>0?'has-units':''}" style="--pf-color:${stockTrayColor(name)}">
+      <span class="stock-item-name">${escapeHtml(name)}</span>
+      <input type="number" min="0" step="1" placeholder="0" value="${c>0?c:''}" oninput="setStockTrayCount('${escapeJsStr(name)}', this.value, this)">
+    </label>`;
+  }).join('');
+}
+function stockEntityRef(name){
+  if(name === 'YouTube') return {kind:'youtube', key:null, ent:youtubeRow};
+  const idx = customRows.findIndex(r => r.preset && r.platform === name);
+  return idx === -1 ? null : {kind:'custom', key:idx, ent:customRows[idx]};
+}
+function renderStockProviders(){
+  const box = document.getElementById('stockProvidersBox');
+  const wrap = document.getElementById('stockProvidersWrap');
+  if(!box || !wrap) return;
+  const names = STOCK_TRAY_PLATFORMS.filter(n => getStockTrayCount(n) > 0);
+  box.style.display = names.length ? 'block' : 'none';
+  wrap.innerHTML = names.map(name => {
+    const ref = stockEntityRef(name);
+    const ent = ref ? ref.ent : {};
+    return `<div class="stock-prov-row" style="--pf-color:${stockTrayColor(name)}">
+      <span class="stock-prov-name">${escapeHtml(name)} <span class="cnt" style="color:var(--teal); font-family:var(--font-mono); font-size:11px;">(${getStockTrayCount(name)} und)</span></span>
+      <input type="text" class="provider-select" list="providerNamesList" value="${escapeHtml(ent.providerName||'')}" placeholder="Proveedor a comprar..." oninput="setStockProvider('${escapeJsStr(name)}', this.value, this)">
+      <span class="payment-method-hint ${ent.paymentMethod?'':'no-match'}">${escapeHtml(ent.paymentMethod||'') || 'Sin método asignado'}</span>
+    </div>`;
+  }).join('');
+}
+function setStockProvider(name, val, el){
+  const ref = stockEntityRef(name); if(!ref) return;
+  onProviderTextInput(ref.kind, ref.key, val);
+  const hint = el.closest('.stock-prov-row').querySelector('.payment-method-hint');
+  if(hint){
+    hint.textContent = ref.ent.paymentMethod || 'Sin método asignado';
+    hint.classList.toggle('no-match', !ref.ent.paymentMethod);
+  }
+  if(ref.kind === 'youtube'){
+    const a = document.getElementById('ytProviderInput'); if(a) a.value = ref.ent.providerName || '';
+    const b = document.getElementById('ytPaymentMethodInput'); if(b) b.value = ref.ent.paymentMethod || '';
+  }
+}
+function setStockTrayCount(name, val, el){
+  const n = Math.max(0, parseInt(val) || 0);
+  if(name === 'YouTube'){
+    youtubeRow.count = n;
+    const yt = document.getElementById('ytManualCount');
+    if(yt) yt.value = n > 0 ? n : '';
+  } else {
+    const row = customRows.find(r => r.preset && r.platform === name);
+    if(row) row.count = n;
+  }
+  const item = el.closest('.stock-item');
+  if(item) item.classList.toggle('has-units', n > 0);
+}
+function goToStep2(){
+  if(accounts.length === 0){
+    const raw = document.getElementById('rawInput').value;
+    if(raw.trim()){ organizar(); return; }
+  }
+  goStep(2);
+}
+function canonicalizePlatform(text){
+  if(!text) return null;
+  for(const p of PLATFORM_PATTERNS){
+    if(p.re.test(text)) return p.name;
+  }
+  return text.trim();
+}
+/* Lee el listado crudo (formato nuevo y formato anterior). Ver comentarios del archivo original. */
+function organizar(){
+  const raw = document.getElementById('rawInput').value;
+  const lines = raw.split(/\r?\n/).map(l=>l.trim()).filter(l=>l.length>0 && !isProfileLine(l));
+  accounts = [];
+  const seen = new Set();
+  let idx = 0;
+  for(let i = 0; i < lines.length; i++){
+    if(!EMAIL_RE.test(lines[i]) || NOTE_ONLY_RE.test(lines[i])) continue;
+    const emailText = lines[i];
+    const nextLine = (i + 1) < lines.length ? lines[i+1] : '';
+    const passwordText = (nextLine && !parseDateLine(nextLine) && !EMAIL_RE.test(nextLine) && !STATUS_RE.test(nextLine)) ? nextLine : '';
+    let platformName = null;
+    let providerRaw = '';
+    let dateInfo = null;
+    const prevLine = i > 0 ? lines[i-1] : '';
+    if(prevLine && isPlatformLine(prevLine)){
+      platformName = canonicalizePlatform(prevLine);
+      const cand = (i + 2) < lines.length ? lines[i+2] : '';
+      if(cand && !parseDateLine(cand) && !EMAIL_RE.test(cand) && !STATUS_RE.test(cand) && !isPlatformLine(cand)) providerRaw = cand;
+    } else {
+      providerRaw = prevLine;
+      for(let j = i - 2; j >= Math.max(0, i - 6); j--){
+        const l = lines[j];
+        if(EMAIL_RE.test(l) || parseDateLine(l) || STATUS_RE.test(l)) break;
+        if(isPlatformLine(l)){ platformName = canonicalizePlatform(l); break; }
+      }
+    }
+    for(let j = i + 2; j < lines.length && j <= i + 12; j++){
+      const l = lines[j];
+      if(EMAIL_RE.test(l) || isPlatformLine(l)) break;
+      const d = parseDateLine(l);
+      if(d){ dateInfo = d; break; }
+    }
+    if(!platformName) platformName = 'Otros';
+    const dupKey = platformName.toLowerCase() + '||' + emailText.toLowerCase();
+    if(seen.has(dupKey)) continue;
+    seen.add(dupKey);
+    const observation = normalizeProvider(providerRaw);
+    let dueDateStr = '—';
+    let days = null;
+    if(dateInfo){
+      let dueDate = new Date(dateInfo.y, dateInfo.mo-1, dateInfo.d);
+      const today = new Date();
+      if(!dateInfo.iso && (dueDate-today)/86400000 < -180) dueDate = new Date(dateInfo.y+1, dateInfo.mo-1, dateInfo.d);
+      const t2 = new Date(); t2.setHours(0,0,0,0);
+      const d2 = new Date(dueDate); d2.setHours(0,0,0,0);
+      days = Math.round((d2-t2)/86400000);
+      dueDateStr = dueDate.toLocaleDateString('es-PE');
+    }
+    accounts.push({
+      id: 'acc' + (idx++),
+      platform: platformName,
+      email: emailText,
+      password: passwordText || '(no detectada)',
+      dueDateStr: dueDateStr,
+      days: days,
+      observation: observation,
+      renewedPaid: false
+    });
+  }
+  if(accounts.length===0){
+    showToast(raw.trim() ? 'No se detectaron correos válidos, puedes continuar igual.' : 'Sin cuentas nuevas — puedes continuar solo con stock adicional.');
+  }
+  renderPreview();
+  goStep(2);
+}
+function removeRow(id){
+  accounts = accounts.filter(a=>a.id!==id);
+  renderPreview();
+  showToast('Cuenta removida');
+}
+function renderPreview(){
+  let html = `<div style="overflow-x:auto"><table><thead><tr>
+    <th></th><th>Plataforma</th><th class="th-email">Correo</th><th class="th-pass">Clave</th><th>Vence</th><th>Días</th><th class="th-provider">Proveedor</th>
+  </tr></thead><tbody>`;
+  accounts.forEach(a=>{
+    const urgent = (a.days!==null && a.days<=1) ? 'urgent' : '';
+    html += `<tr class="${urgent}" data-id="${a.id}">
+      <td><button class="row-x" onclick="removeRow('${a.id}')">×</button></td>
+      <td contenteditable="true" data-field="platform">${a.platform}</td>
+      <td contenteditable="true" data-field="email">${a.email}</td>
+      <td contenteditable="true" data-field="password">${a.password}</td>
+      <td contenteditable="true" data-field="dueDateStr">${a.dueDateStr}</td>
+      <td contenteditable="true" data-field="days">${a.days===null?'—':a.days}</td>
+      <td contenteditable="true" data-field="observation">${a.observation}</td>
+    </tr>`;
+  });
+  html += `</tbody></table></div>`;
+  document.getElementById('previewTableWrap').innerHTML = html;
+  document.querySelectorAll('#previewTableWrap td[contenteditable]').forEach(td=>{
+    td.addEventListener('blur', () => {
+      const tr = td.closest('tr');
+      const id = tr.dataset.id;
+      const field = td.dataset.field;
+      const acc = accounts.find(a=>a.id===id);
+      if(!acc) return;
+      let val = td.textContent.trim();
+      if(field==='days') val = val==='—' ? null : parseInt(val);
+      acc[field] = val;
+      tr.classList.toggle('urgent', acc.days!==null && acc.days<=1);
+    });
+  });
+}
+function groupKey(a){ return a.platform + '||' + a.observation; }
+function goPricing(){
+  const newGroups = {};
+  accounts.forEach(a=>{
+    const k = groupKey(a);
+    if(!newGroups[k]){
+      if(groups[k]){
+        newGroups[k] = Object.assign({}, groups[k], {count:0, accountIds:[]});
+      } else {
+        const matched = findProviderMatch(a.observation);
+        const rule = matched ? findPricingRule(a.platform, matched) : null;
+        newGroups[k] = {platform:a.platform, observation:a.observation, count:0, price: rule ? rule.price : 0, priceSet: !!rule, currency: rule ? rule.currency : 'USDT', paid:false, accountIds:[],
+          providerName: matched, paymentMethod: matched ? PROVIDER_PAYMENTS[matched] : ''};
+      }
+    }
+    newGroups[k].count++;
+    newGroups[k].accountIds.push(a.id);
+  });
+  groups = newGroups;
+  renderPricingList();
+  renderCustomRows();
+  const ytCount = document.getElementById('ytManualCount');
+  if(ytCount) ytCount.value = youtubeRow.count > 0 ? youtubeRow.count : '';
+  const ytProv = document.getElementById('ytProviderInput'); if(ytProv) ytProv.value = youtubeRow.providerName || '';
+  const ytPay = document.getElementById('ytPaymentMethodInput'); if(ytPay) ytPay.value = youtubeRow.paymentMethod || '';
+  goStep(3);
+}
+function renderPricingList() {
+  let html = '';
+  Object.entries(groups).forEach(([k,g])=>{
+    const valUsdt = (g.currency === 'USDT' && (g.priceSet || g.price)) ? g.price : '';
+    const valSoles = (g.currency === 'S/.' && (g.priceSet || g.price)) ? g.price : '';
+    const pfColor = getPlatformColor(g.platform);
+    html += `<div class="price-row provider-price-row" data-provider-key="group-${k}">
+      <div class="price-row-top">
+        <div class="price-label"><span class="pf-dot" style="background:${pfColor}; color:${pfColor};"></span>${g.platform} <span style="color:var(--brand-2); margin-left:4px;">(${g.observation})</span> <span class="cnt">(${g.count} und)</span></div>
+        <div class="price-input-wrap">
+          <input type="number" class="price-input" min="0" step="0.01" value="${valUsdt}" placeholder="0.00" oninput="updateGroupPrice('${k}', this.value, 'USDT', this)">
+          <span class="currency-lbl-inline">USDT</span>
+          <input type="number" class="price-input" min="0" step="0.01" value="${valSoles}" placeholder="0.00" oninput="updateGroupPrice('${k}', this.value, 'S/.', this)">
+          <span class="currency-lbl-inline">S/.</span>
+        </div>
+      </div>
+      <div class="provider-pay-row">
+        <span class="mini-label">Proveedor de pago</span>
+        <input type="text" class="provider-select" list="providerNamesList" value="${escapeHtml(g.providerName)}" placeholder="Buscar o escribir proveedor..." oninput="onProviderTextInput('group', '${k}', this.value)">
+        <span class="mini-label">Método de pago</span>
+        <input type="text" class="payment-method-input" value="${escapeHtml(g.paymentMethod)}" placeholder="Cuenta / correo / wallet" oninput="updatePaymentMethodText('group', '${k}', this.value)">
+      </div>
+    </div>`;
+  });
+  document.getElementById('pricingWrap').innerHTML = html || '<div class="empty">No hay cuentas del listado base.</div>';
+}
+function updateGroupPrice(key, val, currency, el) {
+  const row = el.closest('.price-input-wrap');
+  const inputs = row.querySelectorAll('.price-input');
+  if (!val.trim()) {
+    if (groups[key].currency === currency) { groups[key].price = 0; groups[key].priceSet = false; }
+    return;
+  }
+  groups[key].price = parseFloat(val) || 0;
+  groups[key].currency = currency;
+  groups[key].priceSet = true;
+  inputs.forEach(input => { if (input !== el) input.value = ''; });
+}
+function updateYoutubeManual(){
+  youtubeRow.count = parseInt(document.getElementById('ytManualCount').value) || 0;
+}
+function updateYoutubeManualPrice(currency){
+  if(currency === 'USDT'){
+    const val = document.getElementById('ytManualPriceUSDT').value;
+    youtubeRow.price = parseFloat(val) || 0;
+    youtubeRow.currency = 'USDT';
+    if(val) document.getElementById('ytManualPriceSoles').value = '';
+  } else {
+    const val = document.getElementById('ytManualPriceSoles').value;
+    youtubeRow.price = parseFloat(val) || 0;
+    youtubeRow.currency = 'S/.';
+    if(val) document.getElementById('ytManualPriceUSDT').value = '';
+  }
+}
+function renderCustomRows(){
+  let html = '';
+  let freeNum = 0;
+  customRows.forEach((row, i)=>{
+    if(row.preset && !(row.count > 0)) return;
+    const nameField = row.preset
+      ? `<div class="price-label" style="font-weight:700;"><span class="pf-dot" style="background:${stockTrayColor(row.platform)}; color:${stockTrayColor(row.platform)};"></span>${escapeHtml(row.platform)} <span class="badge badge-teal" style="margin-left:8px;">Stock del Paso 2</span></div>`
+      : `<input type="text" class="price-input" style="width:100%;" value="${escapeHtml(row.platform)}" placeholder="Nombre de Plataforma Extra ${++freeNum}" oninput="customRows[${i}].platform = this.value">`;
+    html += `<div class="price-row provider-price-row" data-provider-key="custom-${i}">
+    <div class="price-row-top">
+      <div class="price-input-wrap" style="flex:1;">
+        ${nameField}
+      </div>
+      <div class="price-input-wrap">
+        <input type="number" class="price-input" style="width:70px;" min="0" value="${row.count || ''}" placeholder="Cant." oninput="customRows[${i}].count = parseInt(this.value)||0">
+        <span class="currency-lbl-inline">und</span>
+        <input type="number" class="price-input" id="cRowUsdt-${i}" min="0" step="0.01" value="${(row.currency==='USDT'&&(row.priceSet||row.price))?row.price:''}" placeholder="Precio u." oninput="updateCustomRowPrice(${i}, this.value, 'USDT')">
+        <span class="currency-lbl-inline">USDT</span>
+        <input type="number" class="price-input" id="cRowSoles-${i}" min="0" step="0.01" value="${(row.currency==='S/.'&&(row.priceSet||row.price))?row.price:''}" placeholder="Precio u." oninput="updateCustomRowPrice(${i}, this.value, 'S/.')">
+        <span class="currency-lbl-inline">S/.</span>
+      </div>
+    </div>
+    <div class="provider-pay-row">
+      <span class="mini-label">Proveedor de pago</span>
+      <input type="text" class="provider-select" list="providerNamesList" value="${escapeHtml(row.providerName)}" placeholder="Buscar o escribir proveedor..." oninput="onProviderTextInput('custom', ${i}, this.value)">
+      <span class="mini-label">Método de pago</span>
+      <input type="text" class="payment-method-input" value="${escapeHtml(row.paymentMethod)}" placeholder="Cuenta / correo / wallet" oninput="updatePaymentMethodText('custom', ${i}, this.value)">
+    </div>
+    </div>`;
+  });
+  document.getElementById('customRowsWrap').innerHTML = html;
+}
+function updateCustomRowPrice(i, val, currency){
+  customRows[i].price = parseFloat(val) || 0;
+  customRows[i].currency = currency;
+  customRows[i].priceSet = val.trim() !== '';
+  if(currency === 'USDT') document.getElementById('cRowSoles-'+i).value = '';
+  else document.getElementById('cRowUsdt-'+i).value = '';
+}
+function generarFinal(){
+  const byPlatformAndProvider = {};
+  accounts.forEach(a=>{
+    if(!byPlatformAndProvider[a.platform]) byPlatformAndProvider[a.platform] = {};
+    if(!byPlatformAndProvider[a.platform][a.observation]) byPlatformAndProvider[a.platform][a.observation] = [];
+    byPlatformAndProvider[a.platform][a.observation].push(a);
+  });
+  let tablesHtml = '';
+  Object.entries(byPlatformAndProvider).forEach(([platform, providersMap])=>{
+    let platformTotal = 0;
+    Object.values(providersMap).forEach(arr => platformTotal += arr.length);
+    const safePlatform = platform.replace(/'/g, "\\'");
+    const pfColor = getPlatformColor(platform);
+    tablesHtml += `<div class="platform-block" style="--pf-color:${pfColor}">
+      <div class="platform-title" style="--pf-color:${pfColor}">
+        <span>${platform} <span class="badge badge-teal">${platformTotal} und en total</span></span>
+        <div class="col-actions" style="margin-bottom:0;">
+          <button class="btn-mini" onclick="copyColGlobal('${safePlatform}','platform')">🌍 Todo Marcas</button>
+          <button class="btn-mini" onclick="copyColGlobal('${safePlatform}','email')">🌍 Todo Correos</button>
+          <button class="btn-mini" onclick="copyColGlobal('${safePlatform}','password')">🌍 Todo Claves</button>
+        </div>
+      </div>`;
+    Object.entries(providersMap).forEach(([provider, list])=>{
+      const safeProvider = provider.replace(/'/g, "\\'");
+      tablesHtml += `
+      <div style="margin-left: 24px; margin-bottom: 22px;">
+        <div class="subgroup-title">👤 Proveedor: ${provider} <span class="badge badge-violet" style="font-size:10px;">${list.length} und</span></div>
+        <div class="col-actions">
+          <button class="btn-mini" onclick="copyColSub('${safePlatform}','${safeProvider}','platform')">Copiar marcas</button>
+          <button class="btn-mini" onclick="copyColSub('${safePlatform}','${safeProvider}','email')">Copiar correos</button>
+          <button class="btn-mini" onclick="copyColSub('${safePlatform}','${safeProvider}','password')">Copiar claves</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table data-platform="${platform}" data-provider="${provider}">
+          <thead><tr>
+            <th style="width:40px;">✓</th><th>Plataforma</th><th class="th-email">Correo</th><th class="th-pass">Clave</th><th>Vence</th><th>Días</th><th style="width:45px; text-align:center;">Copiar</th>
+          </tr></thead><tbody>`;
+      list.forEach(a=>{
+        const urgent = (a.days!==null && a.days<=1) ? 'urgent' : '';
+        const isChecked = a.renewedPaid ? 'checked' : '';
+        const rowClass = [urgent, a.renewedPaid ? 'account-paid' : ''].join(' ').trim();
+        const safeEmail = a.email.replace(/'/g, "\\'");
+        tablesHtml += `<tr class="${rowClass}" data-acc-id="${a.id}">
+          <td><input type="checkbox" ${isChecked} onchange="toggleAccountPaid('${a.id}', this.checked)"></td>
+          <td data-col="platform">${a.platform}</td>
+          <td data-col="email">${a.email}</td>
+          <td data-col="password">${a.password}</td>
+          <td data-col="dueDateStr">${a.dueDateStr}</td>
+          <td data-col="days">${a.days===null?'—':a.days}</td>
+          <td style="text-align:center;"><button class="btn-mini" style="padding:2px 6px;" onclick="executeCopy('${safeEmail}', '¡Correo individual copiado! ✓')" title="Copiar este correo electrónico">📋</button></td>
+        </tr>`;
+      });
+      tablesHtml += `</tbody></table></div></div>`;
+    });
+    tablesHtml += `</div>`;
+  });
+  tablesHtml += buildNewStockTableHtml();
+  document.getElementById('finalTablesWrap').innerHTML = tablesHtml || '<div class="empty">Sin cuentas ni stock nuevo procesados</div>';
+  goStep(4);
+  renderPayments();
+  document.getElementById('paymentsCard').style.display = 'block';
+}
+function getNewStockItems(){
+  const items = [];
+  if(youtubeRow.count > 0){
+    items.push({platform:'YouTube (Manual)', count:youtubeRow.count, price:youtubeRow.price, currency:youtubeRow.currency, providerName:youtubeRow.providerName});
+  }
+  customRows.forEach(row => {
+    if(row.count > 0 && row.platform.trim()){
+      items.push({platform:row.platform.trim(), count:row.count, price:row.price, currency:row.currency, providerName:row.providerName});
+    }
+  });
+  return items;
+}
+function buildNewStockTableHtml(){
+  const items = getNewStockItems();
+  if(items.length === 0) return '';
+  const totalUnits = items.reduce((s, it) => s + it.count, 0);
+  let html = `<div class="platform-block" style="--pf-color:#2bd9c9">
+    <div class="platform-title" style="--pf-color:#2bd9c9">
+      <span>🛒 Stock nuevo solicitado <span class="badge badge-teal">${totalUnits} und en total</span></span>
+      <div class="col-actions" style="margin-bottom:0;">
+        <button class="btn-mini" onclick="copyNewStockList()">📋 Copiar lista de stock</button>
+      </div>
+    </div>
+    <div style="overflow-x:auto;">
+      <table>
+      <thead><tr>
+        <th>Plataforma</th><th class="th-provider">Proveedor</th><th>Unidades</th><th>Costo Unitario</th><th>Total</th>
+      </tr></thead><tbody>`;
+  items.forEach(it => {
+    const pfColor = STOCK_TRAY_COLORS[it.platform] || getPlatformColor(canonicalizePlatform(it.platform));
+    const provider = (it.providerName || '').trim() || 'Sin proveedor';
+    html += `<tr>
+      <td><span class="pf-dot" style="background:${pfColor}; color:${pfColor};"></span>${escapeHtml(it.platform)}</td>
+      <td>${escapeHtml(provider)}</td>
+      <td>${it.count}</td>
+      <td>${formatMoney(it.price || 0, it.currency).trim()}</td>
+      <td>${totalChipHtml((it.price || 0) * it.count, it.currency)}</td>
+    </tr>`;
+  });
+  html += `</tbody></table></div></div>`;
+  return html;
+}
+function copyNewStockList(){
+  const items = getNewStockItems();
+  if(items.length === 0){ showToast('No hay stock nuevo registrado'); return; }
+  const lines = items.map(it => {
+    const provider = (it.providerName || '').trim();
+    return `${it.platform}: ${it.count} und${provider ? ' (' + provider + ')' : ''}`;
+  });
+  executeCopy('🛒 Stock nuevo a comprar\n' + lines.join('\n'), '¡Lista de stock copiada! ✓');
+}
+function toggleAccountPaid(id, checked) {
+  const acc = accounts.find(a => a.id === id);
+  if (acc) {
+    acc.renewedPaid = checked;
+    const tr = document.querySelector(`tr[data-acc-id="${id}"]`);
+    if (tr) tr.classList.toggle('account-paid', checked);
+    renderPayments();
+  }
+}
+function copyColGlobal(platform, field){
+  const tables = document.querySelectorAll(`table[data-platform="${platform}"]`);
+  let allTexts = [];
+  tables.forEach(t => {
+    const cells = t.querySelectorAll(`td[data-col="${field}"]`);
+    cells.forEach(c => allTexts.push(c.textContent.trim()));
+  });
+  if(allTexts.length === 0) { showToast('No hay datos globales para copiar'); return; }
+  executeCopy(allTexts.join('\n'), '¡Copiado GLOBAL de la plataforma listo! ✓');
+}
+function copyColSub(platform, provider, field){
+  const tables = document.querySelectorAll('table');
+  let table = null;
+  for(const t of tables) {
+    if(t.dataset.platform === platform && t.dataset.provider === provider) { table = t; break; }
+  }
+  if(!table) return;
+  const cells = table.querySelectorAll(`td[data-col="${field}"]`);
+  const text = [...cells].map(c=>c.textContent.trim()).join('\n');
+  executeCopy(text, '¡Columna de subgrupo copiada! ✓');
+}
+/* Copiado: usa el sistema único (portapapeles + respaldo execCommand) */
+function executeCopy(text, successMessage) {
+  wpCopy(text).then(ok => showToast(ok ? successMessage : 'Error al copiar'));
+}
+function buildRenewalMessage(entries){
+  if(!entries || entries.length === 0) return '';
+  const byPlatform = {};
+  const order = [];
+  entries.forEach(e=>{
+    if(!byPlatform[e.platform]){ byPlatform[e.platform] = []; order.push(e.platform); }
+    byPlatform[e.platform].push(e.email);
+  });
+  if(order.length === 1){
+    const emails = byPlatform[order[0]];
+    if(emails.length === 1) return `Hola buen día, renovación de ${order[0]}: ${emails[0]}`;
+    return `Hola buen día, renovación de ${order[0]}:\n${emails.join('\n')}`;
+  }
+  const parts = order.map(p => `${p}: ${byPlatform[p].join(', ')}`);
+  return `Hola buen día, renovación de\n${parts.join('\n')}`;
+}
+function copyProviderMessage(key) {
+  const g = groups[key]; if (!g) return;
+  const entries = g.accountIds
+    .map(id => accounts.find(a => a.id === id))
+    .filter(acc => acc && !acc.renewedPaid)
+    .map(acc => ({platform: acc.platform, email: acc.email}));
+  if (entries.length === 0) { showToast('Sin cuentas pendientes en este lote ✓'); return; }
+  executeCopy(buildRenewalMessage(entries), '¡Mensaje copiado! ✓');
+}
+function computePaymentBuckets(){
+  const buckets = {};
+  let autoIdCounter = 0;
+  function addItem(item){
+    const providerName = (item.providerName || '').trim();
+    const bucketKey = providerName ? ('p::' + providerName.toLowerCase()) : ('u::' + (autoIdCounter++));
+    if(!buckets[bucketKey]){
+      buckets[bucketKey] = { providerName: providerName || '(sin proveedor)', paymentMethod: item.paymentMethod || '', items: [] };
+    }
+    buckets[bucketKey].items.push(item);
+  }
+  Object.entries(groups).forEach(([k,g])=>{
+    const dynamicCount = g.accountIds.filter(id => {
+      const a = accounts.find(acc => acc.id === id);
+      return a ? !a.renewedPaid : false;
+    }).length;
+    addItem({ kind:'group', key:k, platform:g.platform, count:dynamicCount, price:g.price, currency:g.currency, providerName:g.providerName, paymentMethod:g.paymentMethod });
+  });
+  if(youtubeRow.count > 0){
+    addItem({ kind:'youtube', key:null, platform:'YouTube (Manual)', count:youtubeRow.count, price:youtubeRow.price, currency:youtubeRow.currency, providerName:youtubeRow.providerName, paymentMethod:youtubeRow.paymentMethod });
+  }
+  customRows.forEach((row, idx)=>{
+    if(row.count > 0 && row.platform.trim()){
+      addItem({ kind:'custom', key:idx, platform:row.platform, count:row.count, price:row.price, currency:row.currency, providerName:row.providerName, paymentMethod:row.paymentMethod });
+    }
+  });
+  return buckets;
+}
+function formatMoney(amount, currency){
+  return `${currency === 'S/.' ? 'S/. ' : ''}${amount.toFixed(2)} ${currency === 'USDT' ? 'USDT' : ''}`;
+}
+function totalChipHtml(amount, currency){
+  const text = formatMoney(amount, currency);
+  return `<span class="total-chip copyable" title="Clic para copiar el monto" onclick="executeCopy('${amount.toFixed(2)}','¡Total copiado! ✓')">${text}</span>`;
+}
+function buildSubtotalChips(bucket){
+  const sums = {};
+  bucket.items.forEach(it=>{
+    const amt = (it.price||0) * (it.count||0);
+    sums[it.currency] = (sums[it.currency]||0) + amt;
+  });
+  return Object.entries(sums).map(([cur,amt]) => totalChipHtml(amt, cur)).join(' + ');
+}
+function buildAccountListHtml(item){
+  if(item.kind !== 'group') return '';
+  const g = groups[item.key];
+  if(!g) return '';
+  const pendingEmails = g.accountIds
+    .map(id => accounts.find(a => a.id === id))
+    .filter(acc => acc && !acc.renewedPaid)
+    .map(acc => acc.email);
+  if(pendingEmails.length === 0){
+    return `<div class="account-list"><div class="account-list-title">Cuentas de este pago</div><div class="account-list-empty">Sin cuentas pendientes ✓</div></div>`;
+  }
+  const items = pendingEmails.map(e => `<div class="account-list-item" title="Clic para copiar este correo" onclick="executeCopy('${escapeJsStr(e)}', '¡Correo copiado! ✓')">${escapeHtml(e)}</div>`).join('');
+  return `<div class="account-list"><div class="account-list-title">Cuentas de este pago (${pendingEmails.length})</div>${items}</div>`;
+}
+function copyProviderBucketMessage(bucketKey){
+  const buckets = computePaymentBuckets();
+  const bucket = buckets[bucketKey];
+  if(!bucket){ showToast('No se encontró el proveedor'); return; }
+  const entries = [];
+  bucket.items.forEach(item=>{
+    if(item.kind === 'group'){
+      const g = groups[item.key];
+      if(!g) return;
+      g.accountIds.forEach(id=>{
+        const acc = accounts.find(a=>a.id===id);
+        if(acc && !acc.renewedPaid) entries.push({platform: acc.platform, email: acc.email});
+      });
+    }
+  });
+  if(entries.length === 0){ showToast('Sin cuentas pendientes para este proveedor ✓'); return; }
+  executeCopy(buildRenewalMessage(entries), '¡Mensaje copiado! ✓');
+}
+function copyProviderBucketPaymentMethod(bucketKey){
+  const buckets = computePaymentBuckets();
+  const bucket = buckets[bucketKey];
+  if(!bucket){ showToast('No se encontró el proveedor'); return; }
+  if(!bucket.paymentMethod || !bucket.paymentMethod.trim()){ showToast('Este proveedor no tiene método de pago asignado'); return; }
+  if(isUrlLike(bucket.paymentMethod)){
+    window.open(bucket.paymentMethod.trim(), '_blank');
+    bucket.items.forEach(item => markEntityPaid(item.kind, item.key, true));
+    return;
+  }
+  executeCopy(bucket.paymentMethod, '¡Método de pago copiado! ✓');
+  bucket.items.forEach(item => markEntityPaid(item.kind, item.key, true));
+}
+function refreshBucketSubtotal(providerName){
+  const pname = (providerName || '').trim();
+  if(!pname) return;
+  const bucketKey = 'p::' + pname.toLowerCase();
+  const row = document.querySelector(`tr.provider-subtotal-row[data-subtotal-key="${CSS.escape(bucketKey)}"]`);
+  if(!row) return;
+  const buckets = computePaymentBuckets();
+  const bucket = buckets[bucketKey];
+  if(!bucket) return;
+  const cell = row.querySelector('[data-role="subtotal-amount"]');
+  if(cell) cell.innerHTML = `<div style="display:flex; flex-direction:column; align-items:flex-start; gap:4px;">${buildSubtotalChips(bucket)}${paymentTypeBadgeHtml(bucket.providerName)}</div>`;
+}
+function renderPaymentItemRow(item){
+  const total = (item.price||0) * (item.count||0);
+  if(item.kind === 'group'){
+    const g = groups[item.key];
+    return `<tr class="${g.paid?'paid':''}" data-key="${item.key}">
+      <td><input type="checkbox" ${g.paid?'checked':''} onchange="togglePaid('${item.key}', this.checked)"></td>
+      <td>
+        <input type="text" class="provider-select-final" list="providerNamesList" value="${escapeHtml(g.providerName)}" placeholder="Buscar o escribir proveedor..." oninput="onProviderTextInput('group', '${item.key}', this.value)">
+        <div class="obs-original">detectado: ${g.observation}</div>
+        <div class="payment-method-hint">${escapeHtml(g.paymentMethod) || 'Sin método asignado'}</div>
+      </td>
+      <td><span class="pf-dot" style="background:${getPlatformColor(g.platform)}; color:${getPlatformColor(g.platform)};"></span>${g.platform}</td>
+      <td>${item.count}</td>
+      <td>
+        <div class="cost-cell">
+          <input type="number" class="price-input price-edit" min="0" step="0.01" value="${g.price}" oninput="updateGroupUnitCost('${item.key}', this.value)">
+          <button type="button" class="btn-mini currency-toggle" onclick="toggleEntityCurrency('group','${item.key}')" title="Clic para cambiar entre USDT y Soles">${g.currency}</button>
+        </div>
+      </td>
+      <td data-role="total">${totalCellContent(total, g.currency, g.providerName)}</td>
+      <td>
+        <div class="col-actions" style="margin-bottom:0;">
+          <button class="btn-mini" onclick="copyProviderMessage('${item.key}')">📋 Mensaje</button>
+          <button class="btn-mini" onclick="copyPaymentMethod('group','${item.key}')">${paymentButtonLabel(g.paymentMethod)}</button>
+        </div>
+      </td>
+    </tr>
+    <tr class="${g.paid?'paid':''}" data-key="${item.key}-accounts">
+      <td></td>
+      <td colspan="6">${buildAccountListHtml(item)}</td>
+    </tr>`;
+  }
+  if(item.kind === 'youtube'){
+    return `<tr class="${youtubeRow.paid?'paid':''}" data-row-type="youtube">
+      <td><input type="checkbox" ${youtubeRow.paid?'checked':''} onchange="youtubeRow.paid=this.checked; updateTotals(); this.closest('tr').classList.toggle('paid', this.checked);"></td>
+      <td>
+        <div style="font-size:10.5px; color:var(--teal); font-weight:600; margin-bottom:4px; text-transform:uppercase; letter-spacing:.04em;">Stock Nuevo</div>
+        <input type="text" class="provider-select-final" list="providerNamesList" value="${escapeHtml(youtubeRow.providerName)}" placeholder="Buscar o escribir proveedor..." oninput="onProviderTextInput('youtube', null, this.value)">
+        <div class="payment-method-hint">${escapeHtml(youtubeRow.paymentMethod) || 'Sin método asignado'}</div>
+      </td>
+      <td><span class="pf-dot" style="background:${getPlatformColor('YouTube Premium')}; color:${getPlatformColor('YouTube Premium')};"></span>YouTube (Manual)</td>
+      <td>${youtubeRow.count}</td>
+      <td>
+        <div class="cost-cell">
+          <input type="number" class="price-input price-edit" min="0" step="0.01" value="${youtubeRow.price}" oninput="updateYoutubeUnitCost(this.value)">
+          <button type="button" class="btn-mini currency-toggle" onclick="toggleEntityCurrency('youtube', null)" title="Clic para cambiar entre USDT y Soles">${youtubeRow.currency}</button>
+        </div>
+      </td>
+      <td data-role="total">${totalCellContent(total, youtubeRow.currency, youtubeRow.providerName)}</td>
+      <td>
+        <div class="col-actions" style="margin-bottom:0;">
+          <button class="btn-mini" onclick="copyPaymentMethod('youtube', null)">${paymentButtonLabel(youtubeRow.paymentMethod)}</button>
+        </div>
+      </td>
+    </tr>`;
+  }
+  const idx = item.key;
+  const row = customRows[idx];
+  return `<tr class="${row.paid?'paid':''}" data-row-type="custom" data-idx="${idx}">
+    <td><input type="checkbox" ${row.paid?'checked':''} onchange="customRows[${idx}].paid=this.checked; updateTotals(); this.closest('tr').classList.toggle('paid', this.checked);"></td>
+    <td>
+      <div style="font-size:10.5px; color:var(--teal); font-weight:600; margin-bottom:4px; text-transform:uppercase; letter-spacing:.04em;">Stock Nuevo</div>
+      <input type="text" class="provider-select-final" list="providerNamesList" value="${escapeHtml(row.providerName)}" placeholder="Buscar o escribir proveedor..." oninput="onProviderTextInput('custom', ${idx}, this.value)">
+      <div class="payment-method-hint">${escapeHtml(row.paymentMethod) || 'Sin método asignado'}</div>
+    </td>
+    <td>${row.platform}</td>
+    <td>${row.count}</td>
+    <td>
+      <div class="cost-cell">
+        <input type="number" class="price-input price-edit" min="0" step="0.01" value="${row.price}" oninput="updateCustomRowUnitCost(${idx}, this.value)">
+        <button type="button" class="btn-mini currency-toggle" onclick="toggleEntityCurrency('custom', ${idx})" title="Clic para cambiar entre USDT y Soles">${row.currency}</button>
+      </div>
+    </td>
+    <td data-role="total">${totalCellContent(total, row.currency, row.providerName)}</td>
+    <td>
+      <div class="col-actions" style="margin-bottom:0;">
+        <button class="btn-mini" onclick="copyPaymentMethod('custom', ${idx})">${paymentButtonLabel(row.paymentMethod)}</button>
+      </div>
+    </td>
+  </tr>`;
+}
+function renderPayments(){
+  const buckets = computePaymentBuckets();
+  let html = `<div style="overflow-x:auto"><table><thead><tr>
+    <th>Pagado</th><th class="th-provider">Proveedor / Origen</th><th>Plataforma</th><th class="th-units">Unidades</th><th class="th-cost">Costo Unitario</th><th>Total Lote</th><th>Acción</th>
+  </tr></thead><tbody>`;
+  Object.entries(buckets).forEach(([bucketKey, bucket])=>{
+    const grouped = bucket.items.length > 1;
+    bucket.items.forEach(item=>{
+      html += renderPaymentItemRow(item);
+    });
+    if(grouped){
+      const safeBucketKey = bucketKey.replace(/'/g, "\\'");
+      const hasMessages = bucket.items.some(it=>it.kind==='group');
+      html += `<tr class="provider-subtotal-row" data-subtotal-key="${bucketKey}">
+        <td></td>
+        <td colspan="3" style="font-family:var(--font-body); font-weight:700; color:var(--violet);">
+          Σ Total a ${escapeHtml(bucket.providerName)} <span class="badge badge-violet">${bucket.items.length} lotes</span>
+        </td>
+        <td></td>
+        <td data-role="subtotal-amount"><div style="display:flex; flex-direction:column; align-items:flex-start; gap:4px;">${buildSubtotalChips(bucket)}${paymentTypeBadgeHtml(bucket.providerName)}</div></td>
+        <td>
+          <div class="col-actions" style="margin-bottom:0;">
+            ${hasMessages ? `<button class="btn-mini" onclick="copyProviderBucketMessage('${safeBucketKey}')">📋 Mensaje</button>` : ''}
+            <button class="btn-mini" onclick="copyProviderBucketPaymentMethod('${safeBucketKey}')">${paymentButtonLabel(bucket.paymentMethod)}</button>
+          </div>
+        </td>
+      </tr>`;
+    }
+  });
+  html += `</tbody></table></div>`;
+  document.getElementById('paymentsWrap').innerHTML = html || '<div class="empty">Sin datos</div>';
+  updateTotals();
+}
+function updateGroupUnitCost(key, val){
+  const g = groups[key]; if(!g) return;
+  g.price = parseFloat(val) || 0;
+  g.priceSet = true;
+  const tr = document.querySelector(`tr[data-key="${CSS.escape(key)}"]`);
+  if(tr){
+    const dynamicCount = g.accountIds.filter(id => {
+      const a = accounts.find(acc => acc.id === id);
+      return a ? !a.renewedPaid : false;
+    }).length;
+    const total = g.price * dynamicCount;
+    const totalCell = tr.querySelector('[data-role="total"]');
+    if(totalCell) totalCell.innerHTML = totalCellContent(total, g.currency, g.providerName);
+  }
+  refreshBucketSubtotal(g.providerName);
+  updateTotals();
+}
+function updateYoutubeUnitCost(val){
+  youtubeRow.price = parseFloat(val) || 0;
+  const tr = document.querySelector('tr[data-row-type="youtube"]');
+  if(tr){
+    const total = youtubeRow.price * youtubeRow.count;
+    const totalCell = tr.querySelector('[data-role="total"]');
+    if(totalCell) totalCell.innerHTML = totalCellContent(total, youtubeRow.currency, youtubeRow.providerName);
+  }
+  refreshBucketSubtotal(youtubeRow.providerName);
+  updateTotals();
+}
+function updateCustomRowUnitCost(idx, val){
+  const row = customRows[idx]; if(!row) return;
+  row.price = parseFloat(val) || 0;
+  row.priceSet = true;
+  const tr = document.querySelector(`tr[data-row-type="custom"][data-idx="${idx}"]`);
+  if(tr){
+    const total = row.price * row.count;
+    const totalCell = tr.querySelector('[data-role="total"]');
+    if(totalCell) totalCell.innerHTML = totalCellContent(total, row.currency, row.providerName);
+  }
+  refreshBucketSubtotal(row.providerName);
+  updateTotals();
+}
+function togglePaid(key, checked){
+  groups[key].paid = checked;
+  const tr = document.querySelector(`tr[data-key="${CSS.escape(key)}"]`);
+  if(tr) tr.classList.toggle('paid', checked);
+  const trAccounts = document.querySelector(`tr[data-key="${CSS.escape(key)}-accounts"]`);
+  if(trAccounts) trAccounts.classList.toggle('paid', checked);
+  updateTotals();
+}
+function updateTotals(){
+  let pendUsdt=0, paidUsdt=0, genUsdt=0;
+  let pendSoles=0, paidSoles=0, genSoles=0;
+  Object.values(groups).forEach(g=>{
+    const dynamicCount = g.accountIds.filter(id => {
+      const a = accounts.find(acc => acc.id === id);
+      return a ? !a.renewedPaid : false;
+    }).length;
+    const total = g.price * dynamicCount;
+    if(g.currency === 'S/.') {
+      genSoles += total; if(g.paid) paidSoles += total; else pendSoles += total;
+    } else {
+      genUsdt += total; if(g.paid) paidUsdt += total; else pendUsdt += total;
+    }
+  });
+  if (youtubeRow.count > 0) {
+    const total = youtubeRow.price * youtubeRow.count;
+    if(youtubeRow.currency === 'S/.') {
+      genSoles += total; if(youtubeRow.paid) paidSoles += total; else pendSoles += total;
+    } else {
+      genUsdt += total; if(youtubeRow.paid) paidUsdt += total; else pendUsdt += total;
+    }
+  }
+  customRows.forEach(row => {
+    if (row.count > 0 && row.platform.trim()) {
+      const total = row.price * row.count;
+      if(row.currency === 'S/.') {
+        genSoles += total; if(row.paid) paidSoles += total; else pendSoles += total;
+      } else {
+        genUsdt += total; if(row.paid) paidUsdt += total; else pendUsdt += total;
+      }
+    }
+  });
+  document.getElementById('totPend').innerHTML = `<div>${pendUsdt.toFixed(2)} <span style="font-size:11px;color:var(--muted)">USDT</span></div><div style="font-size:15px; margin-top:4px; color:#ffb3c0">S/. ${pendSoles.toFixed(2)}</div>`;
+  document.getElementById('totPaid').innerHTML = `<div>${paidUsdt.toFixed(2)} <span style="font-size:11px;color:var(--muted)">USDT</span></div><div style="font-size:15px; margin-top:4px; color:#a3e635">S/. ${paidSoles.toFixed(2)}</div>`;
+  document.getElementById('totGen').innerHTML = `<div>${genUsdt.toFixed(2)} <span style="font-size:11px;color:var(--muted)">USDT</span></div><div style="font-size:15px; margin-top:4px; color:var(--brand-2)">S/. ${genSoles.toFixed(2)}</div>`;
+}
+function buildWhatsappSummary(){
+  const buckets = computePaymentBuckets();
+  const lines = [];
+  const totalsByCurrency = {};
+  Object.values(buckets).forEach(bucket=>{
+    bucket.items.forEach(item=>{
+      if(!item.count || item.count <= 0) return;
+      const total = (item.price||0) * item.count;
+      const providerLabel = item.providerName && item.providerName.trim() ? item.providerName.trim() : 'Sin proveedor';
+      lines.push(`${item.platform} (${providerLabel}): ${item.count} und - ${formatMoney(total, item.currency).trim()}`);
+      totalsByCurrency[item.currency] = (totalsByCurrency[item.currency]||0) + total;
+    });
+  });
+  if(lines.length === 0) return '';
+  let msg = '📦 *Resumen de renovaciones y pagos*\n\n' + lines.join('\n');
+  msg += '\n\n💰 *Total a pagar:*';
+  if(totalsByCurrency['USDT']) msg += `\nUSDT: ${totalsByCurrency['USDT'].toFixed(2)}`;
+  if(totalsByCurrency['S/.']) msg += `\nS/.: ${totalsByCurrency['S/.'].toFixed(2)}`;
+  return msg;
+}
+function copyWhatsappSummary(){
+  const msg = buildWhatsappSummary();
+  if(!msg){ showToast('No hay datos para generar el resumen'); return; }
+  executeCopy(msg, '¡Resumen copiado para WhatsApp! ✓');
+}
+function reset(){
+  accounts = []; groups = {};
+  youtubeRow = { platform: 'YouTube', count: 0, price: 0, currency: 'USDT', paid: false, providerName: '', paymentMethod: '' };
+  customRows = makeCustomRows();
+  document.getElementById('rawInput').value = '';
+  document.getElementById('ytManualCount').value = '';
+  document.getElementById('ytManualPriceUSDT').value = '';
+  document.getElementById('ytManualPriceSoles').value = '';
+  document.getElementById('ytProviderInput').value = '';
+  document.getElementById('ytPaymentMethodInput').value = '';
+  document.getElementById('paymentsCard').style.display='none';
+  renderStockTray();
+  goStep(1);
+}
+document.getElementById('providerNamesList').innerHTML = buildProviderDatalistOptions();
+renderStockTray();
+goStep(1);
+</script>
+
+<script>
+/* =========================================================================
+   ARCHIVO 1 · ENTREGA DE CREDENCIALES  (IIFE: sin variables globales)
+   Cambios: IDs con prefijo "cr-" (vía $), CLAVE_MES/EXTRA_HBO vienen de la
+   configuración, copiado con el sistema único, Ctrl+V solo en esta pestaña.
+   ========================================================================= */
 (function () {
   // ================== TEXTOS FIJOS ==================
   var NETFLIX_AVISO = '`Si en unas semanas te sale aviso un aviso No formas parte del hogar, ingresar a esta web: https://sites.google.com/view/waveplayhogar`';
@@ -162,16 +1815,12 @@
   var PIN_CUENTA_PRIME = '11111';
   var REGALO_TITULO = 'ACTIVACIÓN DE TU REGALO POR 1 MES';
   var REGALO_MENSAJE = 'Lamentamos las molestias durante el mes del servicio, esperamos que esta recompensa te sea útil.';
-  // Script del sistema que va después de las credenciales
   var SCRIPT_SISTEMA =
     'Puede revisar sus cuentas adquiridas en este sistema: \n' +
     'https://atomic.netflydev.com/login\n\n' +
     '*NOMBRE DE USUARIO:* {{contactNumber}}\n' +
     '*CONTRASEÑA:* 12345678';
-  // >>> CLAVE DEL MES (cambiar cada mes) <<<
-  var CLAVE_MES = 'roma2026';
-  var EXTRA_HBO = '2026'; // HBO MAX: clave del mes + este texto
-  // Plataformas que se pueden elegir para un regalo
+  // CLAVE_MES y EXTRA_HBO: ver CONFIGURACIÓN EDITABLE al inicio
   var GIFT_PLATS = [
     { id: 'VIX', label: 'ViX', name: 'VIX' },
     { id: 'PARAMOUNT', label: 'Paramount+', name: 'PARAMOUNT+' },
@@ -180,23 +1829,18 @@
     { id: 'NETFLIX', label: 'Netflix', name: 'NETFLIX' },
     { id: 'HBO', label: 'HBO Max', name: 'HBO MAX' }
   ];
-  // Nombres de plataformas conocidas (para encontrar la app aunque haya otras líneas antes)
   var PLATFORMS = ['NETFLIX', 'DISNEY', 'PRIME', 'AMAZON', 'HBO', 'MAX', 'CRUNCHYROLL', 'SPOTIFY', 'YOUTUBE', 'PARAMOUNT', 'STAR', 'VIX', 'APPLE', 'UNIVERSAL', 'MUBI', 'CANVA', 'DIRECTV', 'PLEX'];
-  // Líneas que no son nombre de app
   var NOISE = ['VENCIDO', 'ACTIVO', 'VIGENTE', 'VENCE', 'RESTANTE', 'TARIFA', 'VENCIMIENTO', 'RENOVAR', 'LIBERAR', '⚠'];
 
   // ================== ESTADO ==================
-  var $ = function (id) { return document.getElementById(id); };
+  var $ = function (id) { return document.getElementById('cr-' + id); };
   var raw = $('raw'), newpass = $('newpass'), useNewChk = $('useNew'), list = $('list'), copyAllBtn = $('copyAll');
-  var scriptBox = $('scriptBox'), scriptTa = $('scriptTa');
+  var scriptBox = $('scriptBox'), scriptTa = $('scriptTa'), graciasChk = $('gracias');
   newpass.value = CLAVE_MES;
   scriptTa.value = SCRIPT_SISTEMA;
   var SEP_SCRIPT = '\n\n' + SCRIPT_SISTEMA;
 
-  var profile = null;      // perfil general (todas las cuentas)
-  var profOv = {};         // perfil elegido a mano por cuenta (índice -> número)
-  var passOv = {};         // nueva clave por cuenta (índice -> true/false)
-  var giftPlat = null;     // plataforma del regalo elegida
+  var profile = null, profOv = {}, passOv = {}, giftPlat = null;
   var mode = 'venta', scriptMode = 'junto', current = [];
 
   // ================== UTILIDADES DE TEXTO ==================
@@ -204,9 +1848,7 @@
   function clean(s) { return s.normalize('NFC').replace(/[\u00a0\u200b-\u200d\ufeff]/g, ' ').trim(); }
   function key(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase(); }
   function letters(s) { return key(s).replace(/[^A-Z]/g, ''); }
-  // "PERFIL 3", "Perfil: 3", "PERFIL #3" -> 3
   function profileOf(s) { var m = key(s).match(/^PERFIL\s*[:#\-]?\s*(\d{1,2})\b/); return m ? Number(m[1]) : null; }
-  // "PIN 3311", "PIN: 3311" -> "3311"
   function pinOf(s) { var m = key(s).match(/^PIN\s*[:#\-]?\s*(\d{3,6})\s*$/); return m ? m[1] : ''; }
   function hasPlatform(k) { for (var j = 0; j < PLATFORMS.length; j++) { if (k.indexOf(PLATFORMS[j]) !== -1) return true; } return false; }
   function isPlatformLine(s) { var k = key(s); return hasPlatform(k) || k.indexOf('TEMPORAL') !== -1 || k.indexOf('REGALO') !== -1; }
@@ -228,7 +1870,6 @@
     return null;
   }
 
-  // Lee las líneas de encabezado de una cuenta y saca la app y sus características
   function describe(head) {
     var allRaw = key(head.join(' '));
     var h = head.filter(function (s) { return !isNoise(s); })
@@ -266,7 +1907,6 @@
 
     var recs = [];
     if (mailLabels.length && hasPassLabel) {
-      // Formato con etiquetas (panel de renovación)
       var prevEnd = 0;
       mailLabels.forEach(function (start, r) {
         var stop = r + 1 < mailLabels.length ? mailLabels[r + 1] : lines.length;
@@ -291,7 +1931,6 @@
       return recs;
     }
 
-    // Formato simple: APP ... correo / contraseña (una o varias cuentas seguidas)
     var prev = 0, used = {};
     for (var i = 0; i < lines.length; i++) {
       var m2 = lines[i].match(emailRe);
@@ -299,13 +1938,11 @@
       var passLine = (i + 1 < lines.length && !emailRe.test(lines[i + 1])) ? lines[i + 1] : '';
       var d2 = describe(lines.slice(prev, i));
       var rProf = null, rPin = '';
-      // Perfil / PIN escritos en el texto: primero antes del correo...
       for (var h = prev; h < i; h++) {
         if (used[h]) continue;
         if (!rProf && profileOf(lines[h])) { rProf = profileOf(lines[h]); used[h] = true; }
         else if (!rPin && pinOf(lines[h])) { rPin = pinOf(lines[h]); used[h] = true; }
       }
-      // ...y si no, justo después de la contraseña (hasta la siguiente app o correo)
       for (var t = passLine ? i + 2 : i + 1; t < lines.length; t++) {
         var ln = lines[t];
         if (emailRe.test(ln) || isPlatformLine(ln) || key(ln).indexOf('COMPLETA') !== -1) break;
@@ -323,7 +1960,6 @@
     return recs;
   }
 
-  // Para regalos: la plataforma elegida define nombre, PIN, avisos
   function giftInfo(p) {
     var id = giftPlat || giftIdFromKey(key(p.app));
     var gp = null;
@@ -377,6 +2013,7 @@
       if (isPrime) txt += '\n\n⚠️ *IMPORTANTE:*\n' + PRIME_AVISO;
       if (isNetflix) txt += '\n\n' + NETFLIX_AVISO;
       if (p.isGift) txt += '\n\n' + REGALO_MENSAJE;
+      if (mode === 'renov' && !p.isGift && graciasChk.checked && GRACIAS_TEXTO) txt += '\n\n' + GRACIAS_TEXTO;
     }
 
     var missing = [];
@@ -405,7 +2042,6 @@
       var g = p.isGift ? giftInfo(p) : null;
       var hbo = g ? g.id === 'HBO' : p.isHbo;
       var pass = applyNew ? (hbo ? np + EXTRA_HBO : np) : p.pass;
-      // Prioridad del perfil: elegido por cuenta > el que trae el texto > el general
       var src = profOv[i] ? 'cuenta' : (p.profile ? 'texto' : (profile ? 'general' : ''));
       var prof = p.isComplete ? null : (profOv[i] || p.profile || profile);
       var r = build(p, pass, prof);
@@ -432,7 +2068,7 @@
 
     $('iCount').textContent = current.length;
     $('iKind').textContent = mode === 'renov' ? 'Renovación' : 'Venta';
-    document.querySelectorAll('#profiles .pick').forEach(function (b) {
+    document.querySelectorAll('#cr-profiles .pick').forEach(function (b) {
       b.classList.toggle('on', Number(b.dataset.n) === profile);
     });
   }
@@ -488,8 +2124,6 @@
 
   function renderPerAccount() {
     var many = current.length > 1;
-
-    // Perfil por cuenta
     var perProf = $('perProf'), pl = $('perProfList');
     perProf.hidden = !many;
     pl.innerHTML = '';
@@ -524,7 +2158,6 @@
       });
     }
 
-    // Nueva clave por cuenta (solo renovación)
     var perPass = $('perPass'), ppl = $('perPassList');
     perPass.hidden = !(many && mode === 'renov');
     ppl.innerHTML = '';
@@ -564,9 +2197,12 @@
   }
 
   function fit(ta) { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; }
-  window.addEventListener('resize', function () { current.forEach(function (r) { if (r.ta) fit(r.ta); }); });
+  window.addEventListener('resize', function () {
+    current.forEach(function (r) { if (r.ta) fit(r.ta); });
+    if (!scriptBox.hidden) fit(scriptTa);
+  });
 
-  // ================== COPIAR ==================
+  // ================== COPIAR (sistema único) ==================
   function copyText(text, btn, label) {
     var done = function () {
       btn.textContent = '¡Copiado!';
@@ -574,19 +2210,9 @@
       clearTimeout(btn._t);
       btn._t = setTimeout(function () { btn.textContent = label; btn.classList.remove('ok'); }, 1800);
     };
-    var fallback = function () {
-      var ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); } catch (e) {}
-      document.body.removeChild(ta);
-      done();
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, fallback);
-    } else { fallback(); }
+    wpCopy(text).then(function (ok) {
+      if (ok) { done(); wpToast('¡Copiado! ✓'); } else { wpToast('Error al copiar'); }
+    });
   }
   copyAllBtn.addEventListener('click', function () {
     if (!current.length) return;
@@ -594,7 +2220,6 @@
     var vals = current.map(function (r) { return r.ta ? r.ta.value : r.text; });
     var out;
     if (scriptMode === 'junto' && vals.length > 1) {
-      // Varias cuentas: el script va una sola vez al final
       out = vals.map(function (v) {
         return v.slice(-SEP_SCRIPT.length) === SEP_SCRIPT ? v.slice(0, -SEP_SCRIPT.length) : v;
       }).join('\n\n') + SEP_SCRIPT;
@@ -617,7 +2242,7 @@
     pb.addEventListener('click', function () {
       var v = Number(this.dataset.n);
       profile = (profile === v) ? null : v;
-      profOv = {}; // el general manda sobre lo elegido por cuenta
+      profOv = {};
       update();
     });
     $('profiles').appendChild(pb);
@@ -635,22 +2260,23 @@
 
   function setScriptMode(m) {
     scriptMode = m;
-    document.querySelectorAll('.smodes .pick').forEach(function (b) { b.classList.toggle('on', b.dataset.s === m); });
+    document.querySelectorAll('#tab-cred .smodes .pick').forEach(function (b) { b.classList.toggle('on', b.dataset.s === m); });
     update();
   }
-  document.querySelectorAll('.smodes .pick').forEach(function (b) {
+  document.querySelectorAll('#tab-cred .smodes .pick').forEach(function (b) {
     b.addEventListener('click', function () { setScriptMode(b.dataset.s); });
   });
 
   newpass.addEventListener('input', update);
   useNewChk.addEventListener('change', function () { passOv = {}; update(); });
+  graciasChk.addEventListener('change', update);
 
   $('clear').addEventListener('click', function () {
-    raw.value = ''; newpass.value = CLAVE_MES; useNewChk.checked = true;
+    raw.value = ''; newpass.value = CLAVE_MES; useNewChk.checked = true; graciasChk.checked = true;
     profile = null; profOv = {}; passOv = {}; giftPlat = null;
     scriptTa.value = SCRIPT_SISTEMA;
     scriptMode = 'junto';
-    document.querySelectorAll('.smodes .pick').forEach(function (b) { b.classList.toggle('on', b.dataset.s === 'junto'); });
+    document.querySelectorAll('#tab-cred .smodes .pick').forEach(function (b) { b.classList.toggle('on', b.dataset.s === 'junto'); });
     setMode('venta');
     raw.focus();
   });
@@ -665,10 +2291,18 @@
   }
   raw.addEventListener('input', onNewText);
 
-  // Ctrl+V en cualquier parte de la página pega directo en "Texto de la cuenta"
+  // Ctrl+V en cualquier parte pega en "Texto de la cuenta" — SOLO con la pestaña
+  // Credenciales visible y nunca si el foco está en el renovador, la barra lateral u otro campo.
+  function ocupado(el) {
+    if (!el || !el.closest) return false;
+    if (el.closest('#tab-renov') || el.closest('#wp-side')) return true;
+    return /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.isContentEditable;
+  }
   document.addEventListener('paste', function (e) {
+    if (!window.WP || WP.tab !== 'cred') return;
     var t = e.target;
     if (t === raw || t === newpass || (t && t.closest && t.closest('.msg'))) return;
+    if (ocupado(t) || ocupado(document.activeElement)) return;
     var data = (e.clipboardData || window.clipboardData);
     var text = data ? data.getData('text') : '';
     if (!text) return;
@@ -678,9 +2312,125 @@
     onNewText();
   });
 
-  window.addEventListener('load', function () { raw.focus(); });
+  window.addEventListener('load', function () { if (WP.tab === 'cred') raw.focus(); });
+  WP.credFocus = function () { raw.focus({ preventScroll: true }); };
   update();
 })();
 </script>
-</body>
-</html>
+
+<script>
+/* =========================================================================
+   PANEL: pestañas y barra lateral
+   ========================================================================= */
+(function(){
+  /* ---------- Pestañas (se recuerda solo en memoria; al recargar abre Credenciales) ---------- */
+  const TABS = ['cred','renov'];
+  function showTab(t){
+    TABS.forEach(x => { document.getElementById('tab-' + x).hidden = x !== t; });
+    document.querySelectorAll('.wp-tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
+    WP.tab = t;
+    document.getElementById('wpPanes').scrollTop = 0;
+    if(t === 'cred'){ window.dispatchEvent(new Event('resize')); }
+  }
+  WP.showTab = showTab;
+  document.querySelectorAll('.wp-tab').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+
+  /* ---------- Utilidades de proveedores (leen PROVIDER_PAYMENTS / PROVIDER_PAYMENT_TYPES) ---------- */
+  function badge(name){
+    const type = getPaymentTypeForProvider(name);
+    const s = document.createElement('span');
+    s.className = 'payment-type-badge ' + (PAYMENT_TYPE_CLASSES[type] || PAYMENT_TYPE_CLASSES['OTRO']);
+    s.textContent = type;
+    return s;
+  }
+  function payButton(name, cls){
+    const method = PROVIDER_PAYMENTS[name] || '';
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = cls || 'wp-btn';
+    b.textContent = !method ? 'Sin método' : (isUrlLike(method) ? '🔗 Abrir' : '📋 Copiar');
+    b.disabled = !method;
+    b.addEventListener('click', () => {
+      if(isUrlLike(method)){ window.open(method.trim(), '_blank'); return; }
+      wpCopy(method).then(ok => {
+        wpToast(ok ? '¡Método de pago copiado! ✓' : 'Error al copiar');
+        if(ok){ const l = b.textContent; b.textContent = '¡Copiado!'; b.classList.add('ok'); setTimeout(()=>{ b.textContent = l; b.classList.remove('ok'); }, 1500); }
+      });
+    });
+    return b;
+  }
+  function matchProviders(q){
+    q = q.trim().toLowerCase();
+    if(!q) return [];
+    const names = Object.keys(PROVIDER_PAYMENTS);
+    const res = names.filter(n => n.trim().toLowerCase().includes(q));
+    Object.entries(PROVIDER_ALIASES).forEach(([a, r]) => {
+      if(a.toLowerCase().includes(q)){
+        const real = names.find(n => n.trim().toLowerCase() === r.trim().toLowerCase());
+        if(real && !res.includes(real)) res.push(real);
+      }
+    });
+    return res.sort((a,b) => (b.trim().toLowerCase().startsWith(q)) - (a.trim().toLowerCase().startsWith(q)));
+  }
+
+  /* ---------- Barra lateral: Activar TV ---------- */
+  const tv = document.getElementById('sbTv');
+  ACTIVAR_TV.forEach(p => {
+    const row = document.createElement('div'); row.className = 'sb-tv';
+    const a = document.createElement('a');
+    a.href = p.url; a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = p.nombre; a.style.background = p.color; a.style.color = p.texto;
+    a.title = p.url;
+    const c = document.createElement('button');
+    c.type = 'button'; c.textContent = '📋'; c.title = 'Copiar enlace'; c.setAttribute('aria-label', 'Copiar enlace de ' + p.nombre);
+    c.addEventListener('click', () => wpCopy(p.url).then(ok => {
+      wpToast(ok ? '¡Copiado! ' + p.url : 'Error al copiar');
+      if(ok){ c.textContent = '¡Copiado!'; c.classList.add('ok'); clearTimeout(c._t); c._t = setTimeout(()=>{ c.textContent = '📋'; c.classList.remove('ok'); }, 1500); }
+    }));
+    row.append(a, c); tv.appendChild(row);
+  });
+
+  /* ---------- Barra lateral: Buscar medio de pago ---------- */
+  const sIn = document.getElementById('sbSearch'), sSug = document.getElementById('sbSugg'), sRes = document.getElementById('sbResult');
+  let sMatches = [];
+  function showResult(name){
+    sRes.innerHTML = '';
+    if(!name){ sRes.innerHTML = '<div class="sb-empty">Escribe un proveedor para ver su método de pago.</div>'; return; }
+    const box = document.createElement('div'); box.className = 'sb-res';
+    const top = document.createElement('div'); top.className = 'sb-res-top';
+    const b = document.createElement('b'); b.textContent = name.trim();
+    top.append(b, badge(name));
+    const code = document.createElement('code'); code.textContent = PROVIDER_PAYMENTS[name] || 'Sin método asignado';
+    box.append(top, code, payButton(name));
+    sRes.appendChild(box);
+  }
+  function renderSugg(){
+    sSug.innerHTML = '';
+    const q = sIn.value.trim().toLowerCase();
+    sMatches = matchProviders(sIn.value);
+    if(!q){ showResult(null); return; }
+    if(!sMatches.length){ sRes.innerHTML = '<div class="sb-empty">Sin coincidencias.</div>'; return; }
+    const exact = sMatches.find(n => n.trim().toLowerCase() === q);
+    const pick = exact || (sMatches.length === 1 ? sMatches[0] : null);
+    if(pick) showResult(pick); else sRes.innerHTML = '';
+    if(!(exact && sMatches.length === 1)){
+      sMatches.slice(0, 8).forEach(n => {
+        const btn = document.createElement('button'); btn.type = 'button';
+        if(n === pick) btn.className = 'on';
+        const s1 = document.createElement('span'); s1.textContent = n.trim();
+        const s2 = document.createElement('small'); s2.textContent = getPaymentTypeForProvider(n);
+        btn.append(s1, s2);
+        btn.addEventListener('click', () => { sIn.value = n.trim(); renderSugg(); });
+        sSug.appendChild(btn);
+      });
+    }
+  }
+  sIn.addEventListener('input', renderSugg);
+  sIn.addEventListener('keydown', e => {
+    if(e.key === 'Enter' && sMatches.length){ e.preventDefault(); sIn.value = sMatches[0].trim(); renderSugg(); }
+    if(e.key === 'Escape'){ sIn.value = ''; renderSugg(); }
+  });
+
+  showTab('cred');
+})();
+</script>
+</body></html>
