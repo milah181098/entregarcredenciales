@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es"><head>
 <meta charset="UTF-8">
@@ -386,7 +385,7 @@ contraseña"></textarea>
                 <div class="renov" id="cr-renovBox">
                   <label class="chk"><input type="checkbox" id="cr-useNew" checked=""> Nueva clave (todas las cuentas)</label>
                   <input id="cr-newpass" type="text" placeholder="Nueva contraseña" aria-label="Contraseña del mes">
-                  <label class="chk"><input type="checkbox" id="cr-gracias" checked=""> Incluir «Gracias por su compra»</label>
+                  <label class="chk"><input type="checkbox" id="cr-gracias" checked=""> Incluir «Gracias por su renovación 😊»</label>
                   <p class="sub">Marcado: las cuentas usan esta clave (HBO MAX lleva 2026 adicional; Crunchyroll mantiene la suya). Desmarcado: cada cuenta mantiene su clave.</p>
                   <details class="per" id="cr-perPass" hidden="">
                     <summary>Nueva clave por cuenta</summary>
@@ -565,10 +564,10 @@ contraseña"></textarea>
    ========================================================================= */
 
 /* >>> CLAVE DEL MES (cambiar cada mes) <<<  — Credenciales › Renovación */
-const CLAVE_MES = 'roma2026';
+const CLAVE_MES = 'lomas2026';
 const EXTRA_HBO = '2026'; // HBO MAX: clave del mes + este texto
-/* Cierre automático del mensaje de Renovación (se puede desmarcar en la pestaña) */
-const GRACIAS_TEXTO = '¡Gracias por su compra!';
+/* Cierre automático del mensaje de Renovación, va al final de todo (se puede desmarcar en la pestaña) */
+const GRACIAS_TEXTO = 'Gracias por su renovación 😊';
 
 /* ── Enlaces de "Activar TV" (barra lateral) ──
    color = color de marca del botón · texto = color de la letra sobre ese fondo */
@@ -1839,6 +1838,11 @@ goStep(1);
   newpass.value = CLAVE_MES;
   scriptTa.value = SCRIPT_SISTEMA;
   var SEP_SCRIPT = '\n\n' + SCRIPT_SISTEMA;
+  // Avisos que se ponen UNA sola vez al copiar varias cuentas juntas
+  var AVISOS = ['\n\n⚠️ *IMPORTANTE:*\n' + PRIME_AVISO, '\n\n' + NETFLIX_AVISO, '\n\n' + REGALO_MENSAJE];
+  function sepGracias() { return '\n\n' + GRACIAS_TEXTO; }
+  function wantsGracias(r) { return mode === 'renov' && graciasChk.checked && !!GRACIAS_TEXTO && !r.rec.isGift; }
+  function cutEnd(v, s) { return v.slice(-s.length) === s ? v.slice(0, -s.length) : v; }
 
   var profile = null, profOv = {}, passOv = {}, giftPlat = null;
   var mode = 'venta', scriptMode = 'junto', current = [];
@@ -2013,7 +2017,6 @@ goStep(1);
       if (isPrime) txt += '\n\n⚠️ *IMPORTANTE:*\n' + PRIME_AVISO;
       if (isNetflix) txt += '\n\n' + NETFLIX_AVISO;
       if (p.isGift) txt += '\n\n' + REGALO_MENSAJE;
-      if (mode === 'renov' && !p.isGift && graciasChk.checked && GRACIAS_TEXTO) txt += '\n\n' + GRACIAS_TEXTO;
     }
 
     var missing = [];
@@ -2097,7 +2100,7 @@ goStep(1);
         top.appendChild(w);
       }
       var ta = document.createElement('textarea');
-      ta.value = scriptMode === 'junto' ? r.text + SEP_SCRIPT : r.text;
+      ta.value = r.text + (scriptMode === 'junto' ? SEP_SCRIPT : '') + (wantsGracias(r) ? sepGracias() : '');
       ta.spellcheck = false;
       ta.setAttribute('aria-label', 'Mensaje ' + (i + 1) + ' (editable)');
       ta.addEventListener('input', function () { fit(ta); });
@@ -2219,10 +2222,24 @@ goStep(1);
     var label = copyAllBtn.textContent;
     var vals = current.map(function (r) { return r.ta ? r.ta.value : r.text; });
     var out;
-    if (scriptMode === 'junto' && vals.length > 1) {
-      out = vals.map(function (v) {
-        return v.slice(-SEP_SCRIPT.length) === SEP_SCRIPT ? v.slice(0, -SEP_SCRIPT.length) : v;
-      }).join('\n\n') + SEP_SCRIPT;
+    if (vals.length > 1) {
+      // Varias cuentas: un solo bloque; avisos repetidos (Netflix, Prime, regalo),
+      // script y "Gracias" van una sola vez al final.
+      var found = AVISOS.map(function () { return false; });
+      var gracias = false;
+      var bodies = vals.map(function (v) {
+        var g = sepGracias();
+        if (v.slice(-g.length) === g) { gracias = true; v = v.slice(0, -g.length); }
+        v = cutEnd(v, SEP_SCRIPT);
+        AVISOS.forEach(function (a, k) {
+          if (v.indexOf(a) !== -1) { found[k] = true; v = v.split(a).join(''); }
+        });
+        return v.replace(/\s+$/, '');
+      });
+      out = bodies.join('\n\n');
+      AVISOS.forEach(function (a, k) { if (found[k]) out += a; });
+      if (scriptMode === 'junto') out += SEP_SCRIPT;
+      if (gracias) out += sepGracias();
     } else {
       out = vals.join('\n\n');
     }
